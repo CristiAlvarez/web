@@ -149,9 +149,9 @@ function calcularCapitalFinal() {
 
     a = sumar(1, r);
     b = multiplicar(p, a);
-    c = potencia(b, t).toFixed(2);
+    c = potencia(b, t);
 
-    message += c;
+    message += c.toFixed(2);
     document.querySelector("#mates-05").textContent = message;
 }
 
