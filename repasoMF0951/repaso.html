@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <meta name="robots" content="noIndex, noFollow" />
+        <meta name="description" content="Sitio web de prueba elaborado en el curso de Confección y Publicación de Páginas Web (IFCD0110). Unidad Formativa UF1305, Programación con lenguajes de guión en páginas web" />
+
+        <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
+        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../assets/css/variables.css" />
+        <link rel="stylesheet" href="../assets/css/hover.css" />
+        <link rel="stylesheet" href="../assets/css/imagenes.css" />
+        <link rel="stylesheet" href="../assets/css/carrousel.css" />
+        <link rel="stylesheet" href="../assets/css/mediaqueris.css" />
+        <link rel="stylesheet" href="../assets/css/logo.css" />
+        <link rel="stylesheet" href="../assets/css/transformers.css" />
+        <link rel="stylesheet" href="../assets/css/menu.css" />
+        <link rel="stylesheet" href="../assets/css/footer.css" />
+        <link rel="stylesheet" href="../assets/css/tipografia.css" />
+        <link rel="stylesheet" href="../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../assets/css/formularios.css" />
+
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+        <script type="module" src="../assets/js/ejercicios/mates-01.js"></script>
+
+        <!-- Título de la pestaña del navegador -->
+        <title>Ejercicios repaso JavaScript</title>
+    </head>
+
+    <body class="js">
+        <header id="header"></header>
+        <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
+
+        <main class="agua">
+            <section class="ejerciios-js">
+                <header class="img-before portada">
+                    <h2>Ejercicios matemáticos de JavaScript</h2>
+                </header>
+
+                <article>
+                    <h3>Ejercicios</h3>
+
+                    <section class="problema">
+                        <h4>Área de un cículo</h4>
+
+                        <p class="formula">A = π · r²</p>
+                        <p class="usa">Usa <code>potencia</code>, <code>multiplicar</code> y la constante <code>PI</code>.</p>
+
+                        <form id="formCirculo">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="radioCirculo">Introduzca el radio</label>
+                                        <input type="number" id="radioCirculo" name="radioCirculo" min="1" step="any" required="" inputmode="decimal" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+                            <p class="botones">
+                                <button type="submit">Calcular área</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+                            <output id="mates-01" role="status"></output>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h4>Teorema de pitágoras</h4>
+
+                        <p class="formula">H = √ a² + b²</p>
+                        <p class="usa">Usa <code>raíz cuadrara</code>, <code>potencia</code> y <code> sumar</code>.</p>
+
+                        <form id="hipotenusa">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul class="campo">
+                                    <li>
+                                        <label for="catetoA">Introduzca el cateto a :</label>
+                                        <input type="number" name="catetoA" id="catetoA" min="1" />
+                                    </li>
+
+                                    <li>
+                                        <label for="catetoB">Introduzca el cateto b :</label>
+                                        <input type="number" name="catetoB" id="catetoB" min="1" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <p>
+                                <button type="submit">Calcular la hipotenusa</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+
+                            <output id="mates-02"></output>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h4>Ecuación de segundo grado</h4>
+
+                        <p class="formula">E = (-b + √ b² - 4ac) / 2a</p>
+                        <p class="usa">Usa <code>raíz cuadrada</code>, <code>potencia</code>, <code>restar</code>, <code>sumar</code> y <code> dividir</code>.</p>
+
+                        <form id="ecuacion">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul>
+                                    <li>
+                                        <label for="cocienteA">Introduzca el primer cociente:</label>
+                                        <input type="number" name="cocienteA" id="cocienteA" min="1" />
+                                    </li>
+                                    <li>
+                                        <label for="cocienteB">Introduzca el segundo cociente :</label>
+                                        <input type="number" name="cocienteB" id="cocienteB" />
+                                    </li>
+                                    <li>
+                                        <label for="cocienteC">Introduzca el tercer cociente:</label>
+                                        <input type="number" name="cocienteC" id="cocienteC" min="1" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <p>
+                                <button type="submit">Calcular la ecuación</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+
+                            <output id="mates-03"></output>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h4>Longitud de una circunferencia</h4>
+
+                        <p class="formula">L = 2πr</p>
+                        <p class="usa">Usa <code>multiplicar</code> y constante <code>π</code>.</p>
+
+                        <form id="longCircun">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul>
+                                    <li>
+                                        <label for="rCircunferencia">Introduzca el radio:</label>
+                                        <input type="number" name="rCircunferencia" id="rCircunferencia" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <p>
+                                <button type="submit">Calcular la longitud</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+
+                            <output id="mates-04"></output>
+                        </form>
+                    </section>
+
+                    <section>
+                        <h4>Interés compuesto</h4>
+
+                        <p class="formula">A = P(1+r)<sup>t</sup></p>
+                        <p class="usa">Usa <code>multiplicar</code>, <code>sumar</code> y <code>potencia</code>.</p>
+
+                        <form id="capital">
+                            <fieldset>
+                                <legend>Datos</legend>
+                                <ul>
+                                    <li>
+                                        <label for="capitalInicial">Introduzca el capital inicial:</label>
+                                        <input type="number" name="capitalInicial" id="capitalInicial" />
+                                    </li>
+                                    <li>
+                                        <label for="interesAnual">Introduzca el interés anual:</label>
+                                        <input type="number" name="interesAnual" id="interesAnual" step="0.01" />
+                                    </li>
+                                    <li>
+                                        <label for="años">Introduzca los años:</label>
+                                        <input type="number" name="años" id="años" />
+                                    </li>
+                                </ul>
+                            </fieldset>
+
+                            <p>
+                                <button type="submit">Calcular el capital final</button>
+                                <button type="reset" class="secundario">Borrar</button>
+                            </p>
+
+                            <output id="mates-05"></output>
+                        </form>
+                    </section>
+                </article>
+            </section>
+        </main>
+        <footer id="footer"></footer>
+        <script>
+            $(function () {
+                $("#header").load("../layouts/header.html");
+                $("#menu").load("../layouts/nav.html");
+                $("#footer").load("../layouts/footer.html");
+            });
+        </script>
+    </body>
+</html>

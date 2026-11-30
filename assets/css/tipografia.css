@@ -9,16 +9,18 @@ html {
 h2 {
     font-size: var(--font-size-xxxl);
 }
-h3,
-h4 {
-    font-size: var(--font-size-xxl);
+h3 {
+    font-size: var(--font-size-xxxl);
     color: var(--color-c);
     &::first-letter {
         color: var(--color-a);
         font-size: var(--font-size-xxxl);
     }
 }
-
+h4 {
+    font-size: var(--font-size-xxl);
+    color: var(--color-c);
+}
 h5 {
     font-size: var(--font-size-l);
 }
