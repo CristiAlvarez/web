@@ -23,7 +23,7 @@
         <link rel="stylesheet" href="../assets/css/formularios.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-        <script type="module" src="../assets/js/ejercicios/strings/strings01.js"></script>
+        <script type="module" src="../assets/js/ejercicios/strings.js"></script>
 
         <!-- Título de la pestaña del navegador -->
         <title>Ejercicios repaso JavaScript | Strings</title>
@@ -31,29 +31,36 @@
 
     <body class="js">
         <header id="header"></header>
+
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
 
         <main class="agua">
             <section class="problema">
-                <h4>1.- Generador de nombre de usuario</h4>
-                <p class="usa">Usa <code>trim</code>, <code>charAt</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>replaceAll</code> y <code>length</code>.</p>
-                <form id="formUsuario" class="form">
-                    <ul class="campo">
-                        <li>
-                            <label for="usuarioNombre">Nombre</label>
-                            <input type="text" id="usuarioNombre" name="usuarioNombre" placeholder="Tu nombre" required />
-                        </li>
-                        <li>
-                            <label for="usuarioApellido">Primer apellido</label>
-                            <input type="text" id="usuarioApellido" name="usuarioApellido" placeholder="Tu primer apellido" required />
-                        </li>
-                    </ul>
-                    <p class="botones">
-                        <button type="submit">Generar usuario</button>
-                        <button type="reset" class="secundario">Borrar</button>
-                    </p>
-                    <output id="strings-01" role="status"></output>
-                </form>
+                <header class="img-before portada">
+                    <h2>Ejercicios de JavaScript | Strings</h2>
+                </header>
+
+                <article>
+                    <h3>1.- Generador de nombre de usuario</h3>
+                    <p class="usa">Usa <code>trim</code>, <code>charAt</code>, <code>toUpperCase</code>, <code>toLowerCase</code>, <code>replaceAll</code> y <code>length</code>.</p>
+                    <form id="formUsuario" class="form">
+                        <ul class="campo">
+                            <li>
+                                <label for="usuarioNombre">Nombre</label>
+                                <input type="text" id="usuarioNombre" name="usuarioNombre" placeholder="Tu nombre" required />
+                            </li>
+                            <li>
+                                <label for="usuarioApellido">Primer apellido</label>
+                                <input type="text" id="usuarioApellido" name="usuarioApellido" placeholder="Tu primer apellido" required />
+                            </li>
+                        </ul>
+                        <p class="botones">
+                            <button type="submit">Generar usuario</button>
+                            <button type="reset" class="secundario">Borrar</button>
+                        </p>
+                        <output id="strings-01" role="status"></output>
+                    </form>
+                </article>
             </section>
         </main>
         <footer id="footer"></footer>
