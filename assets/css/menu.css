@@ -3,21 +3,18 @@
 nav.principal {
     position: relative;
 
-    /* Ocultamiento accesible: el checkbox sigue siendo enfocable */
-    & #icon-menu {
-        position: absolute;
-        width: 1px;
-        height: 1px;
+    /* Ocultamiento accesible: los checkbox siguen siendo enfocables */
+    & #icon-menu,
+    & .sub-toggle {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
         margin: -1px;
         padding: 0;
         clip-path: inset(50%);
         white-space: nowrap;
         border: 0;
         overflow: hidden;
-
-        position: absolute !important;
-        width: 1px !important;
-        height: 1px !important;
     }
 
     & ul {
@@ -42,7 +39,7 @@ nav.principal {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.75rem; /* Espacio entre el icono y el texto opcional del label */
+        gap: 0.75rem;
         line-height: 3.5rem;
         padding-inline: 1.5rem;
         font-weight: bold;
@@ -50,32 +47,32 @@ nav.principal {
         user-select: none;
         color: var(--color-a);
 
-        /* Generamos las tres líneas horizontales por defecto (Menú Cerrado) */
+        /* Tres líneas horizontales (menú cerrado) */
         &::before {
             content: "";
             display: inline-block;
             width: 1.25rem;
             height: 1rem;
-            /* Patrón de líneas usando gradientes CSS puros */
             background: linear-gradient(to bottom, currentColor 0%, currentColor 20%, transparent 20%, transparent 40%, currentColor 40%, currentColor 60%, transparent 60%, transparent 80%, currentColor 80%, currentColor 100%);
         }
     }
 
-    /* Cambiar el icono a flecha hacia abajo cuando el menú está abierto */
+    /* Flecha hacia abajo cuando el menú está abierto */
     & #icon-menu:checked + label::before {
-        content: "";
-        /* Dibujamos una flecha hacia abajo usando un triángulo con border o clip-path */
         width: 0.8rem;
         height: 0.5rem;
-        background-color: currentColor;
-        /* Forma de flecha hacia abajo con clip-path */
+        background: currentColor;
         clip-path: polygon(0 0, 100% 0, 50% 100%);
-        background: currentColor; /* Se adapta automáticamente al color del texto */
     }
 
     & #icon-menu:focus-visible + label {
         outline: 2px solid;
         outline-offset: -2px;
+    }
+
+    /* Botón (flecha) que despliega cada submenú: solo móvil */
+    & .sub-btn {
+        display: none;
     }
 
     /* Lista principal: cerrada en móvil */
@@ -87,30 +84,85 @@ nav.principal {
         & li {
             width: 100%;
             border-bottom: 1px solid;
+
             & a {
                 color: var(--color-a);
             }
         }
-
-        /* Submenú móvil: SIEMPRE ABIERTO */
-        & ul {
-            display: flex;
-            flex-direction: column;
-            padding-inline-start: 1rem;
-            background-color: rgba(0, 0, 0, 0.03);
-
-            & li {
-                border-bottom: 0;
-            }
-        }
-
-        /* & li:is(:hover, :focus-within) > ul {
-            display: block;
-        } */
     }
 
     & #icon-menu:checked ~ ul {
         display: flex;
+    }
+
+    /* ===== Móvil: scroll dentro del menú + submenús desplegables ===== */
+    @media (max-width: 39.99rem) {
+        & > ul {
+            /* El scroll es del menú, no de la página */
+            max-height: 75vh;
+            max-height: 75dvh;
+            overflow-y: auto;
+            overscroll-behavior: contain; /* no "arrastra" el scroll a la página */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Elemento con submenú: enlace + flecha en la misma línea */
+        & > ul > li.has-sub {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+
+            & > a {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+
+            & > .sub-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 3.5rem;
+                cursor: pointer;
+                color: var(--color-a);
+                border-left: 1px solid;
+
+                &::before {
+                    content: "";
+                    width: 0.5rem;
+                    height: 0.5rem;
+                    border-right: 2px solid currentColor;
+                    border-bottom: 2px solid currentColor;
+                    transform: rotate(45deg);
+                    transition: transform 0.2s ease;
+                }
+            }
+
+            /* Submenú: cerrado por defecto, ocupa toda la fila */
+            & > ul {
+                display: none;
+                flex: 0 0 100%;
+                flex-direction: column;
+                padding-inline-start: 1rem;
+                background-color: rgba(0, 0, 0, 0.03);
+
+                & li {
+                    border-bottom: 0;
+                }
+            }
+
+            & > .sub-toggle:checked ~ ul {
+                display: flex;
+            }
+
+            & > .sub-toggle:checked + .sub-btn::before {
+                transform: rotate(225deg);
+            }
+
+            & > .sub-toggle:focus-visible + .sub-btn {
+                outline: 2px solid;
+                outline-offset: -2px;
+            }
+        }
     }
 
     /* ===== Escritorio ===== */
