@@ -147,11 +147,12 @@ function calcularCapitalFinal() {
     let c = 0;
     let message = "El capital final es de : ";
 
+    //A = P(1+r)^t
     a = sumar(1, r);
-    b = multiplicar(p, a);
-    c = potencia(b, t);
+    b = potencia(a, t);
+    c = multiplicar(p, b);
 
-    message += c.toFixed(2);
+    message += c.toFixed(2) + "€.";
     document.querySelector("#mates-05").textContent = message;
 }
 
