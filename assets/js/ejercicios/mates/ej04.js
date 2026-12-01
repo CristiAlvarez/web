@@ -19,15 +19,15 @@ function calcularLongitudCircunferencia() {
     document.querySelector("#mates-04").textContent = message;
 }
 
-function pedirRadioCircunferencia() {
-    let formulario = document.querySelector("#longCircun");
+export function iniciar() {
+    const formulario = document.querySelector("#longCircun");
 
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
         calcularLongitudCircunferencia();
     });
-}
 
-export function iniciar() {
-    pedirRadioCircunferencia();
+    formulario.addEventListener("reset", () => {
+        document.querySelector("#mates-04").textContent = "";
+    });
 }

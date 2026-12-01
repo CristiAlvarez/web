@@ -22,15 +22,15 @@ function calcularCapitalFinal() {
     document.querySelector("#mates-05").textContent = message;
 }
 
-function pedirValores() {
-    let formulario = document.querySelector("#capital");
+export function iniciar() {
+    const formulario = document.querySelector("#capital");
 
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
         calcularCapitalFinal();
     });
-}
 
-export function iniciar() {
-    pedirValores();
+    formulario.addEventListener("reset", () => {
+        document.querySelector("#mates-05").textContent = "";
+    });
 }

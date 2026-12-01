@@ -18,20 +18,19 @@ function calcularTeoremaPitagoras() {
     bb = potencia(b, 2);
     suma = sumar(aa, bb);
     resultado = raizCuadrada(suma);
-    message += resultado;
+    message += resultado.toFixed(2);
 
     document.querySelector("#mates-02").textContent = message;
 }
 
-function pedirCatetos() {
-    let formulario = document.querySelector("#hipotenusa");
+export function iniciar() {
+    const formulario = document.querySelector("#hipotenusa");
 
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
         calcularTeoremaPitagoras();
     });
-}
-
-export function iniciar() {
-    pedirCatetos();
+    formulario.addEventListener("reset", () => {
+        document.querySelector("#mates-02").textContent = "";
+    });
 }

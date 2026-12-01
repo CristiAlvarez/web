@@ -274,17 +274,17 @@ footer {
 }
 
 .formula {
-    border: 1.5px dashed grey;
+    border: 2px dashed #680b9eab;
     border-radius: 4px;
     display: inline-block;
     padding-left: 1em;
     padding-right: 1em;
-    color: rgb(165, 162, 162);
+    color: var(--color-b);
     text-shadow:
-        1px 0 0 black,
-        -1px 0 0 black,
-        0 1px 0 black,
-        0 -1px 0 black;
+        1.5px 0 0 var(--color-a),
+        -1.5px 0 0 var(--color-a),
+        0 1px 0 var(--color-a),
+        0 -1px 0 var(--color-a);
 }
 
 button {
@@ -303,4 +303,11 @@ button {
     transition:
         transform 80ms,
         box-shadow 80ms;
+}
+code {
+    background-color: var(--color-b);
+    border-radius: 4px;
+    overflow-x: auto;
+    font-family: "Courier New", Courier, monospace;
+    color: #000;
 }

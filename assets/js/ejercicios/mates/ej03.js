@@ -32,15 +32,14 @@ function calcularEcuacion() {
     document.querySelector("#mates-03").textContent = message;
 }
 
-function pedirCocientes() {
-    let formulario = document.querySelector("#ecuacion");
+export function iniciar() {
+    const formulario = document.querySelector("#ecuacion");
 
     formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
         calcularEcuacion();
     });
-}
-
-export function iniciar() {
-    pedirCocientes();
+    formulario.addEventListener("reset", () => {
+        document.querySelector("#mates-03").textContent = "";
+    });
 }
