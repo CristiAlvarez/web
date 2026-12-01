@@ -1,4 +1,4 @@
-import { Moneda } from "./Moneda.js";
+import { Moneda } from "./moneda.js";
 
 // ===================================
 // CLASE MONEDA MALDITA

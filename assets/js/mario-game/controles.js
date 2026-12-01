@@ -56,16 +56,6 @@ export function iniciarControles(juego) {
     const acciones = crearAcciones(juego);
 
     if (esTactil) {
-        iniciarControlesTactiles(acciones);
-    } else {
-        iniciarControlesTeclado(acciones);
-    }
-}
-
-export function iniciarControles(juego) {
-    const acciones = crearAcciones(juego);
-
-    if (esTactil) {
         new Botonera(acciones, juego.escenario);
     } else {
         iniciarControlesTeclado(acciones);
