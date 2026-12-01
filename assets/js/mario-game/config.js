@@ -48,4 +48,7 @@ export const CONFIG = {
 
     // Vidas con las que empieza cada personaje
     VIDAS_INICIALES: 3,
+
+    // Cada cuántos ms se repite el movimiento al mantener pulsada una flecha
+    REPETICION_BOTON: 300,
 };

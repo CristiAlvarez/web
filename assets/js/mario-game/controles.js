@@ -1,4 +1,5 @@
 import { CONFIG } from "./config.js";
+import { Botonera } from "./botonera.js";
 
 // ===================================
 // CONTROLES
@@ -34,20 +35,6 @@ function crearAcciones(juego) {
     return acciones;
 }
 
-// id del botón -> acción
-const BOTONES = {
-    btnCrearMario: "crear",
-    btnCambiarMario: "cambiar",
-    btnAvanzar: "avanzar",
-    btnRetroceder: "retroceder",
-    btnSaltar: "saltar",
-    btnAumentar: "aumentar",
-    btnEncoger: "encoger",
-    btnRotar: "rotar",
-    btnDuplicar: "duplicar",
-    btnReset: "reiniciar",
-};
-
 // tecla (evento.code) -> acción
 const TECLAS = {
     Enter: "crear",
@@ -75,9 +62,13 @@ export function iniciarControles(juego) {
     }
 }
 
-function iniciarControlesTactiles(acciones) {
-    for (const [id, accion] of Object.entries(BOTONES)) {
-        document.querySelector("#" + id).addEventListener("click", acciones[accion]);
+export function iniciarControles(juego) {
+    const acciones = crearAcciones(juego);
+
+    if (esTactil) {
+        new Botonera(acciones, juego.escenario);
+    } else {
+        iniciarControlesTeclado(acciones);
     }
 }
 
