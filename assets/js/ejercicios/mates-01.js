@@ -1,4 +1,4 @@
-import { sumar, restar, multiplicar, dividir, potencia, PI, raizCuadrada } from "./comun/calculos.js";
+import { sumar, restar, multiplicar, dividir, potencia, PI, raizCuadrada } from "./comun/calculos2.js";
 
 //==================================================================================================
 // AREA DE UN CÍRCULO
@@ -106,7 +106,6 @@ pedirCocientes();
 //==================================================================================================
 // LONGITUD CIRCUNFERENCIA
 //==================================================================================================
-
 function calcularLongitudCircunferencia() {
     let radio = Number(document.querySelector("#rCircunferencia").value);
 
@@ -136,7 +135,6 @@ pedirRadioCircunferencia();
 //==================================================================================================
 // CAPITAL FINAL INTERÉS COMPUESTO
 //==================================================================================================
-
 function calcularCapitalFinal() {
     let p = Number(document.querySelector("#capitalInicial").value);
     let r = parseFloat(document.querySelector("#interesAnual").value);
@@ -164,5 +162,4 @@ function pedirValores() {
         calcularCapitalFinal();
     });
 }
-
 pedirValores();
