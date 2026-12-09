@@ -117,23 +117,6 @@
         </main>
 
         <footer id="footer"></footer>
-
-        <!-- <script type="module">
-            async function includeHTML(selector, url) {
-                const response = await fetch(url);
-                if (!response.ok) {
-                    throw new Error(`Error cargando ${url}: ${response.status}`);
-                }
-                document.querySelector(selector).innerHTML = await response.text();
-            }
-            await Promise.all([includeHTML("#header", "../layouts/header.html"), includeHTML("#menu", "../layouts/menu.html"), includeHTML("#footer", "../layouts/footer.html")]);
-        </script> -->
-        <script>
-            $(function () {
-                $("#header").load("../layouts/header.html");
-                $("#menu").load("../layouts/nav.html");
-                $("#footer").load("../layouts/footer.html");
-            });
-        </script>
+        <script type="module" src="../assets/js/includes.html.js"></script>
     </body>
 </html>
