@@ -15,30 +15,29 @@
         <!-- Utilícese una hoja de estilos Normalize -->
         <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css" />
         <!-- Ruta a las hojas de visibilidad -->
-        <link rel="stylesheet" href="../assets/css/visibilidad.css" />
+        <link rel="stylesheet" href="../../assets/css/visibilidad.css" />
         <!-- Ruta a las variables -->
-        <link rel="stylesheet" href="../assets/css/variables.css" />
+        <link rel="stylesheet" href="../../assets/css/variables.css" />
         <!-- Ruta a Hover.css -->
-        <link rel="stylesheet" href="../assets/css/hover.css" />
+        <link rel="stylesheet" href="../../assets/css/hover.css" />
         <!-- Ruta a la galería y al carrousel -->
-        <link rel="stylesheet" href="../assets/css/imagenes.css" />
-        <link rel="stylesheet" href="../assets/css/carrousel.css" />
+        <link rel="stylesheet" href="../../assets/css/imagenes.css" />
+        <link rel="stylesheet" href="../../assets/css/carrousel.css" />
         <!-- Ruta a Media Queris -->
-        <link rel="stylesheet" href="../assets/css/mediaqueris.css" />
+        <link rel="stylesheet" href="../../assets/css/mediaqueris.css" />
         <!-- Ruta a Logo web-->
-        <link rel="stylesheet" href="../assets/css/logo.css" />
+        <link rel="stylesheet" href="../../assets/css/logo.css" />
         <!-- Ruta a transformers -->
-        <link rel="stylesheet" href="../assets/css/transformers.css" />
+        <link rel="stylesheet" href="../../assets/css/transformers.css" />
         <!-- Ruta a edición menú principal -->
-        <link rel="stylesheet" href="../assets/css/menu.css" />
-        <link rel="stylesheet" href="../assets/css/footer.css" />
-
-        <!-- Ruta a las tipografías -->
-        <link rel="stylesheet" href="../assets/css/tipografia.css" />
-        <!-- Ruta a las hojas de estilos -->
-        <link rel="stylesheet" href="../assets/css/estilos.css" />
+        <link rel="stylesheet" href="../../assets/css/menu.css" />
+        <link rel="stylesheet" href="../../assets/css/footer.css" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <!-- Ruta a las tipografías -->
+        <link rel="stylesheet" href="../../assets/css/tipografia.css" />
+        <!-- Ruta a las hojas de estilos -->
+        <link rel="stylesheet" href="../../assets/css/estilos.css" />
 
         <!-- Enlaces a Google Fonts -->
 
@@ -51,7 +50,6 @@
         <!-- Título de la pestaña del navegador -->
         <title>UF1303 | Elaboración de hojas de estilos</title>
     </head>
-
     <body>
         <header id="header">
             <a href="#" class="no-border" title="Mi página FlexBox">
@@ -65,47 +63,47 @@
         <main class="agua">
             <section>
                 <header class="portada img-before">
-                    <h2 class="hvr-wobble-to-bottom-right">Referencias teóricas</h2>
+                    <h2 class="hvr-wobble-to-bottom-right">Imágenes en CSS</h2>
                 </header>
-                <article>
-                    <h3>Referencias teóricas</h3>
-                    <p>Enlaces de interés:</p>
+                <article class="galeria-flex">
+                    <h3>Galería de imágenes</h3>
+                    <p>Parrilla de imágenes con Flexbox</p>
 
-                    <ul class="ca-enlaces">
+                    <ul class="galeria">
                         <li>
-                            <a href="./assets/pdf/UF1303_Elaboracion-hojas-de-estilo.pdf" target="_blank" title="Abrir .pdf en una nueva pestaña"
-                                >UF1303 - Elaboración hojas de estilo | Manual teórico &nbsp;
-                                <sup>(PDF)</sup>
-                            </a>
+                            <figure class="img-before diapositiva-1 hvr-grow-rotate">
+                                <figcaption>Foto 1</figcaption>
+                            </figure>
                         </li>
 
                         <li>
-                            <a href="./assets/pdf/CSS_Guia_ref_rap.pdf" target="_blank" title="Abrir .pdf en una nueva pestaña">
-                                Guía de referencia rápida de CSS &nbsp;
-                                <sup>(PDF)</sup>
-                            </a>
+                            <figure class="img-before diapositiva-2 hvr-grow-rotate">
+                                <figcaption>Foto 2</figcaption>
+                            </figure>
                         </li>
 
                         <li>
-                            <a href="./assets/pdf/CSS_Manual_rapido.pdf" target="_blank" title="Abrir .pdf en una nueva pestaña"
-                                >Manual rápido de CSS &nbsp;
-                                <sup>(PDF)</sup>
-                            </a>
+                            <figure class="img-before diapositiva-3 hvr-grow-rotate">
+                                <figcaption>Foto 3</figcaption>
+                            </figure>
                         </li>
 
                         <li>
-                            <a href="./assets/pdf/CSS_posicionamiento_relativo_absoluto.pdf" target="_blank" title="Abrir .pdf en una nueva pestaña"
-                                >Posicionamiento relativo/absoluto en CSS &nbsp;
-                                <sup>(PDF)</sup>
-                            </a>
+                            <figure class="img-before diapositiva-4 hvr-grow-rotate">
+                                <figcaption>Foto 4</figcaption>
+                            </figure>
                         </li>
 
-                        <li><a href="https://es.w3docs.com/learn-css/the-ultimate-guide-to-flexbox" target="_blank" title="Abrir web W3Docs en una nueva pestaña"> Guía definitiva de FlexBox | W3Schools</a></li>
+                        <li>
+                            <figure class="img-before diapositiva-5 hvr-grow-rotate">
+                                <figcaption>Foto 5</figcaption>
+                            </figure>
+                        </li>
                     </ul>
                 </article>
             </section>
         </main>
         <footer id="footer"></footer>
     </body>
-    <script type="module" src="../assets/js/includes.html.js"></script>
+    <script type="module" src="../../assets/js/includes.html.js"></script>
 </html>

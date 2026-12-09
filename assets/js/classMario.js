@@ -186,7 +186,7 @@ class Mario {
 // ARRAYS RUTAS Y PERSONAJES
 // ==================================================
 
-const ruta = "../assets/img/superMario/";
+const ruta = "../../assets/img/superMario/";
 
 const sprites = ["superMario.webp", "luigi.webp", "yoshi.webp", "wario.webp", "kingBoo.webp", "toadAzul.webp", "lakitu.webp", "peach.webp", "estrella.webp", "waluigi.webp", "toad.webp", "planta.webp", "donkeyKong.webp", "kameka.webp", "daisy.webp"];
 

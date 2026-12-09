@@ -37,24 +37,24 @@
         <!-- Ruta a las hojas de estilos -->
         <link rel="stylesheet" href="assets/css/estilos.css" />
         <!-- Ruta a la hoja de Java Script -->
-        <script src="assets/js/ejercicios.js"></script>
-        <script src="assets/js/menuCalculadora.js"></script>
-        <script src="assets/js/menuCalculadoraInfinita.js"></script>
-        <script src="assets/js/arrays.js"></script>
+        <script src="assets/js/ejercicios.js" defer></script>
+        <script src="assets/js/menuCalculadora.js" defer></script>
+        <script src="assets/js/menuCalculadoraInfinita.js" defer></script>
+        <script src="assets/js/arrays.js" defer></script>
 
         <!-- ---Favicon--- -->
         <link rel="icon" type="image/svg+xml" href="assets/svg/logo/logocuadrado.svg" />
 
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-        <link rel="stylesheet" href="../assets/css/footer.css" />
+        <link rel="stylesheet" href="assets/css/footer.css" />
 
         <!-- Enlaces a Google Fonts -->
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tourney:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tourney:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" />
 
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" />
 
         <!-- Título de la pestaña del navegador -->
         <title>UF1303 | Elaboración de hojas de estilos</title>
@@ -81,55 +81,41 @@
                     <input id="sub-temas" class="sub-toggle" type="checkbox" />
                     <label for="sub-temas" class="sub-btn" aria-label="Mostrar/ocultar submenú Temas"></label>
                     <ul>
-                        <li>
-                            <a href="temas/imagenes.html">Imágenes</a>
+                        <li class="has-sub">
+                            <a href="#">CSS</a>
+                            <input id="sub-css" class="sub-toggle" type="checkbox" />
+                            <label for="sub-css" class="sub-btn" aria-label="Mostrar/ocultar submenú CSS"></label>
+                            <ul>
+                                <li><a href="temas/css/imagenes.html">Imágenes</a></li>
+                                <li><a href="temas/css/transformer.html">Transiciones y transformers</a></li>
+                                <li><a href="temas/css/responsive-carrousel.html">Carrouseles</a></li>
+                                <li><a href="temas/css/formularios.html">Formularios</a></li>
+                                <li><a href="temas/css/regex.html">Patterns</a></li>
+                                <li><a href="temas/css/referencias.html">Referencias</a></li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="temas/transformer.html">Transiciones y transformers</a>
+                        <li class="has-sub">
+                            <a href="#">SuperMario</a>
+                            <input id="sub-mario" class="sub-toggle" type="checkbox" />
+                            <label for="sub-mario" class="sub-btn" aria-label="Mostrar/ocultar submenú SuperMario"></label>
+                            <ul>
+                                <li><a href="temas/mario/mario5.html">Super Mario</a></li>
+                                <li><a href="temas/mario/classMario.html">Super Mario POO</a></li>
+                                <li><a href="temas/mario/mario-game.html">SuperMario Game</a></li>
+                            </ul>
                         </li>
-                        <li>
-                            <a href="temas/responsive-carrousel.html">Carrouseles</a>
-                        </li>
-                        <li>
-                            <a href="temas/formularios.html">Formularios</a>
-                        </li>
-                        <li>
-                            <a href="temas/regex.html">Patterns</a>
-                        </li>
-                        <li>
-                            <a href="temas/referencias.html">Referencias</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="has-sub">
-                    <a href="#">SuperMario</a>
-                    <input id="sub-mario" class="sub-toggle" type="checkbox" />
-                    <label for="sub-mario" class="sub-btn" aria-label="Mostrar/ocultar submenú SuperMario"></label>
-                    <ul>
-                        <li>
-                            <a href="mario/mario5.html">Super Mario</a>
-                        </li>
-                        <li>
-                            <a href="mario/classMario.html">Super Mario POO</a>
-                        </li>
-                        <li>
-                            <a href="mario/mario-game.html">SuperMario Game</a>
+                        <li class="has-sub">
+                            <a href="#">Repaso</a>
+                            <input id="sub-repaso" class="sub-toggle" type="checkbox" />
+                            <label for="sub-repaso" class="sub-btn" aria-label="Mostrar/ocultar submenú Repaso"></label>
+                            <ul>
+                                <li><a href="temas/repasoMF0951/repaso.html">Mates</a></li>
+                                <li><a href="temas/repasoMF0951/strings.html">Strings</a></li>
+                            </ul>
                         </li>
                     </ul>
                 </li>
-                <li class="has-sub">
-                    <a href="#">Repaso</a>
-                    <input id="sub-repaso" class="sub-toggle" type="checkbox" />
-                    <label for="sub-repaso" class="sub-btn" aria-label="Mostrar/ocultar submenú Repaso"></label>
-                    <ul>
-                        <li>
-                            <a href="repasoMF0951/repaso.html">Mates</a>
-                        </li>
-                        <li>
-                            <a href="repasoMF0951/strings.html">Strings</a>
-                        </li>
-                    </ul>
-                </li>
+
                 <li>
                     <a href="legal/lopd.html">Nosotros</a>
                 </li>
@@ -155,11 +141,11 @@
                 <article>
                     <h3>ÚLTIMAS NOVEDADES!!!!!!!</h3>
                     <ul class="ca-enlaces">
-                        <li><a href="/temas/regex.html">Patterns</a></li>
-                        <li><a href="/temas/formularios.html">Formularios</a></li>
-                        <li><a href="/temas/responsive-carrousel.html">Carrouseles y botón responsive</a></li>
-                        <li><a href="/temas/transformer.html">Transiciones y transformers</a></li>
-                        <li><a href="/temas/imagenes.html">Galería de imágenes</a></li>
+                        <li><a href="temas/css/regex.html">Patterns</a></li>
+                        <li><a href="temas/css/formularios.html">Formularios</a></li>
+                        <li><a href="temas/css/responsive-carrousel.html">Carrouseles y botón responsive</a></li>
+                        <li><a href="temas/css/transformer.html">Transiciones y transformers</a></li>
+                        <li><a href="temas/css/imagenes.html">Galería de imágenes</a></li>
                     </ul>
                 </article>
 
@@ -176,7 +162,7 @@
                         </li>
 
                         <li>
-                            <a href="https://github.com/CristiAlvarez?tab=repositories" title="CristiAlvarez | GitHub" target="_blank">CristiAlvarez | GitHub"</a>
+                            <a href="https://github.com/CristiAlvarez?tab=repositories" title="CristiAlvarez | GitHub" target="_blank">CristiAlvarez | GitHub</a>
                         </li>
 
                         <li>
@@ -202,12 +188,12 @@
                             </a>
                         </li>
                         <li>
-                            <a href="mailto:ifcd0110@gmx.com" title="Envíanos un correo electrónico" class="footer">
-                                <span class="icon-email">ifcd0110@gmx.com</span>
+                            <a href="mailto:cristialvarez@protonmail.com" title="Envíanos un correo electrónico" class="footer">
+                                <span class="icon-email">cristialvarez@protonmail.com</span>
                             </a>
                         </li>
                         <li>
-                            <a href="tel:+3498222333" title="Chámanos" class="footer">
+                            <a href="tel:+34665307048" title="Llámanos" class="footer">
                                 <span class="icon-headphone">982 222 333</span>
                             </a>
                         </li>
@@ -249,15 +235,15 @@
                     </li>
 
                     <li class="legal">
-                        <a href="../legal/aviso-legal.html" title="Aviso Legal e Termos de Uso" target="_blank" class="footer"> Aviso Legal </a>
+                        <a href="legal/aviso-legal.html" title="Aviso Legal e Termos de Uso" target="_blank" class="footer"> Aviso Legal </a>
                     </li>
 
                     <li class="legal">
-                        <a href="../legal/lopd.html" title="Protección de Datos Persoais e Seguridade da Información" target="_blank" class="footer"> Política de privacidade </a>
+                        <a href="legal/lopd.html" title="Protección de Datos Persoais e Seguridade da Información" target="_blank" class="footer"> Política de privacidade </a>
                     </li>
 
                     <li class="legal">
-                        <a href="../legal/cookies.html" title="Política de Cookies" target="_blank" class="footer"> Política de Cookies </a>
+                        <a href="legal/cookies.html" title="Política de Cookies" target="_blank" class="footer"> Política de Cookies </a>
                     </li>
                 </ul>
             </section>

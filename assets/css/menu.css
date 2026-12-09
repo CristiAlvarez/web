@@ -70,7 +70,7 @@ nav.principal {
         outline-offset: -2px;
     }
 
-    /* Botón (flecha) que despliega cada submenú: solo móvil */
+    /* Botón (flecha) de cada submenú: solo móvil */
     & .sub-btn {
         display: none;
     }
@@ -95,7 +95,7 @@ nav.principal {
         display: flex;
     }
 
-    /* ===== Móvil: scroll dentro del menú + submenús desplegables ===== */
+    /* ===== Móvil: scroll dentro del menú + desplegables individuales ===== */
     @media (max-width: 39.99rem) {
         & > ul {
             /* El scroll es del menú, no de la página */
@@ -106,8 +106,8 @@ nav.principal {
             -webkit-overflow-scrolling: touch;
         }
 
-        /* Elemento con submenú: enlace + flecha en la misma línea */
-        & > ul > li.has-sub {
+        /* Cualquier li con submenú, a cualquier nivel: enlace + flecha en la misma línea */
+        & li.has-sub {
             display: flex;
             flex-wrap: wrap;
             align-items: stretch;
@@ -145,7 +145,7 @@ nav.principal {
                 padding-inline-start: 1rem;
                 background-color: rgba(0, 0, 0, 0.03);
 
-                & li {
+                & li:last-child {
                     border-bottom: 0;
                 }
             }
@@ -165,7 +165,7 @@ nav.principal {
         }
     }
 
-    /* ===== Escritorio ===== */
+    /* ===== Escritorio: desplegables al pasar el ratón o con el foco ===== */
     @media (min-width: 40rem) {
         & #icon-menu,
         & #icon-menu + label {
@@ -178,35 +178,46 @@ nav.principal {
             justify-content: center;
             align-items: center;
 
-            & > li {
+            & li {
                 position: relative;
+            }
+
+            & > li {
                 width: auto;
                 border-bottom: 0;
 
                 & > a {
                     padding: 1rem;
                 }
+            }
 
-                & > ul {
-                    display: none;
-                    position: absolute;
-                    top: 100%;
-                    left: 0;
-                    z-index: 10;
-                    min-width: 12rem;
-                    padding-inline-start: 0;
+            /* Submenús (cualquier nivel) */
+            & li ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 10;
+                min-width: 12rem;
+                background-color: var(--color-fondo, Canvas);
 
-                    & li {
-                        width: 100%;
-                    }
-                    & a {
-                        padding: 0.75rem 1.25rem;
-                    }
+                & li {
+                    width: 100%;
                 }
 
-                &:is(:hover, :focus-within) > ul {
-                    display: block;
+                & a {
+                    padding: 0.75rem 1.25rem;
                 }
+
+                /* Tercer nivel: se abre hacia el lado */
+                & ul {
+                    top: 0;
+                    left: 100%;
+                }
+            }
+
+            & li:is(:hover, :focus-within) > ul {
+                display: block;
             }
         }
     }

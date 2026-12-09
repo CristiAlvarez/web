@@ -4,56 +4,48 @@
     <label for="icon-menu" class="icon-menu" aria-label="Abrir/Cerrar menú">Menú</label>
     <ul>
         <li>
-            <a href="{{root}}index.html">Inicio</a>
+            <a href="#">Inicio</a>
         </li>
-        <li>
+        <li class="has-sub">
             <a href="#">Temas</a>
+            <input id="sub-temas" class="sub-toggle" type="checkbox" />
+            <label for="sub-temas" class="sub-btn" aria-label="Mostrar/ocultar submenú Temas"></label>
             <ul>
-                <li>
-                    <a href="{{root}}temas/imagenes.html">Imágenes</a>
+                <li class="has-sub">
+                    <a href="#">CSS</a>
+                    <input id="sub-css" class="sub-toggle" type="checkbox" />
+                    <label for="sub-css" class="sub-btn" aria-label="Mostrar/ocultar submenú CSS"></label>
+                    <ul>
+                        <li><a href="{{root}}temas/css/imagenes.html">Imágenes</a></li>
+                        <li><a href="{{root}}temas/css/transformer.html">Transiciones y transformers</a></li>
+                        <li><a href="{{root}}temas/css/responsive-carrousel.html">Carrouseles</a></li>
+                        <li><a href="{{root}}temas/css/formularios.html">Formularios</a></li>
+                        <li><a href="{{root}}temas/css/regex.html">Patterns</a></li>
+                        <li><a href="{{root}}temas/css/referencias.html">Referencias</a></li>
+                    </ul>
                 </li>
-                <li>
-                    <a href="{{root}}temas/transformer.html">Transiciones y transformers</a>
+                <li class="has-sub">
+                    <a href="#">SuperMario</a>
+                    <input id="sub-mario" class="sub-toggle" type="checkbox" />
+                    <label for="sub-mario" class="sub-btn" aria-label="Mostrar/ocultar submenú SuperMario"></label>
+                    <ul>
+                        <li><a href="{{root}}temas/mario/mario5.html">Super Mario</a></li>
+                        <li><a href="{{root}}temas/mario/classMario.html">Super Mario POO</a></li>
+                        <li><a href="{{root}}temas/mario/mario-game.html">SuperMario Game</a></li>
+                    </ul>
                 </li>
-                <li>
-                    <a href="{{root}}temas/responsive-carrousel.html">Carrouseles</a>
-                </li>
-                <li>
-                    <a href="{{root}}temas/formularios.html">Formularios</a>
-                </li>
-                <li>
-                    <a href="{{root}}temas/regex.html">Patterns</a>
-                </li>
-                <li>
-                    <a href="{{root}}temas/referencias.html">Referencias</a>
+                <li class="has-sub">
+                    <a href="#">Repaso</a>
+                    <input id="sub-repaso" class="sub-toggle" type="checkbox" />
+                    <label for="sub-repaso" class="sub-btn" aria-label="Mostrar/ocultar submenú Repaso"></label>
+                    <ul>
+                        <li><a href="{{root}}temas/repasoMF0951/repaso.html">Mates</a></li>
+                        <li><a href="{{root}}temas/repasoMF0951/strings.html">Strings</a></li>
+                    </ul>
                 </li>
             </ul>
         </li>
-        <li>
-            <a href="#">SuperMario</a>
-            <ul>
-                <li>
-                    <a href="{{root}}mario/mario5.html">Super Mario</a>
-                </li>
-                <li>
-                    <a href="{{root}}mario/classMario.html">Super Mario POO</a>
-                </li>
-                <li>
-                    <a href="{{root}}mario/mario-game.html">SuperMario Game</a>
-                </li>
-            </ul>
-        </li>
-        <li>
-            <a href="#">Repaso</a>
-            <ul>
-                <li>
-                    <a href="{{root}}repasoMF0951/repaso.html">Mates</a>
-                </li>
-                <li>
-                    <a href="{{root}}repasoMF0951/strings.html">Strings</a>
-                </li>
-            </ul>
-        </li>
+
         <li>
             <a href="{{root}}legal/lopd.html">Nosotros</a>
         </li>
