@@ -95,6 +95,43 @@ nav.principal {
         display: flex;
     }
 
+    /* Anular el efecto "levantar" de estilos.css (a:not(.no-border)).
+       Al tocar, el enlace subía 5px (:hover/:focus/:active) y el dedo quedaba
+       fuera de él, salvo en el borde inferior: por eso solo respondía ahí. */
+    & a,
+    & a:is(:hover, :focus, :active) {
+        transform: none;
+        transition: none;
+    }
+
+    & a::before {
+        content: none; /* quita la sombra decorativa */
+    }
+
+    /* Elementos sin submenú: toda la fila (el li entero) es zona de toque */
+    & li {
+        position: relative;
+    }
+
+    & li:not(.has-sub) > a {
+        position: static; /* para que la capa ::after se ancle al li, no al enlace */
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        min-height: 3.5rem;
+        line-height: 1.4;
+        -webkit-tap-highlight-color: transparent;
+
+        /* Capa invisible que estira el enlace a todo el li */
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+    }
+
     /* ===== Móvil: scroll dentro del menú + desplegables individuales ===== */
     @media (max-width: 39.99rem) {
         & > ul {
@@ -106,25 +143,29 @@ nav.principal {
             -webkit-overflow-scrolling: touch;
         }
 
-        /* Cualquier li con submenú, a cualquier nivel: enlace + flecha en la misma línea */
+        /* Cualquier li con submenú, a cualquier nivel.
+           Enlace y botón comparten la misma celda: el botón (label) cubre
+           TODA la fila, así que se puede tocar en cualquier punto de ella. */
         & li.has-sub {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: stretch;
+            display: grid;
+            grid-template-columns: 100%;
 
             & > a {
-                flex: 1 1 0;
-                min-width: 0;
+                grid-area: 1 / 1;
+                padding-inline-end: 3.5rem; /* deja sitio a la flecha */
             }
 
             & > .sub-btn {
+                grid-area: 1 / 1;
+                z-index: 1; /* por encima del enlace */
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                flex: 0 0 3.5rem;
+                justify-content: flex-end;
+                padding-inline-end: 1.5rem;
                 cursor: pointer;
                 color: var(--color-a);
-                border-left: 1px solid;
+                touch-action: manipulation;
+                -webkit-tap-highlight-color: transparent;
 
                 &::before {
                     content: "";
@@ -140,7 +181,7 @@ nav.principal {
             /* Submenú: cerrado por defecto, ocupa toda la fila */
             & > ul {
                 display: none;
-                flex: 0 0 100%;
+                grid-area: 2 / 1;
                 flex-direction: column;
                 padding-inline-start: 1rem;
                 background-color: rgba(0, 0, 0, 0.03);
