@@ -56,7 +56,9 @@ function validarCP(campo) {
     console.log(texto);
 
     if (estaVacio(texto)) return "campo obligatorio";
-    if (!PATRON_CP.test(texto)) return "el código postal es erróneo";
+    if (!PATRON_CP.test(texto)) {
+        return "el código postal es erróneo";
+    }
 
     return "";
 }
@@ -142,19 +144,32 @@ function comprobarFormulario(formulario, evento) {
 
 // Al salir de un campo: valida solo ese campo
 function comprobarCampoAlSalir(evento) {
+    if (enfocandoPorError) return; // el foco lo ha movido el submit: no tocar el error
+
     if (enfocandoPorError) {
         // el foco lo ha movido el submit: no tocar el error
         return;
     }
-
     const campo = evento.target;
+    if (!campo.matches('[class*="validar-"]')) return; // el campo no tiene validación
+
+    // console.log("--- comprobarAlSalir() -----");
+    // console.log(campo);
+    // console.log(campo.value);
+    // console.log("----------------------");
+
+    console.log("campo matches");
+    console.log(campo.matches('[class*="validar-"]'));
 
     if (!campo.matches('[class*="validar-"]')) {
         // el campo no tiene validación
         return;
     }
 
+    console.log("Mensaje antes de errorDeCampo()");
     const mensaje = errorDeCampo(campo);
+    console.log("Mensaje después de errorDeCampo()");
+    console.log(mensaje);
 
     if (mensaje === "") {
         limpiarError();
