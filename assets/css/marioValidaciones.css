@@ -214,6 +214,66 @@
     outline-offset: 3px;
 }
 
+/* ========== Explosión al quedarnos sin vidas ========== */
+
+/* Capa que tapa la pantalla (y los clics) mientras explota; por debajo de la ventana */
+.juego-explosion {
+    position: fixed;
+    inset: 0;
+    z-index: 1999;
+    overflow: hidden;
+}
+
+.juego-explosion-destello {
+    position: absolute;
+    inset: 0;
+    background: var(--juego-blanco);
+    animation: juego-destello 0.7s steps(7) forwards;
+}
+
+/* Bola de fuego: núcleo blanco y anillos dorado, coral y morado con bordes duros */
+.juego-explosion-bola {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 60px;
+    height: 60px;
+    margin: -30px 0 0 -30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--juego-blanco) 0 22%, var(--juego-dorado) 22% 46%, var(--juego-coral) 46% 72%, var(--juego-morado) 72% 100%);
+    animation: juego-bola 0.9s steps(9) forwards;
+}
+
+/* Onda expansiva: un anillo que se agranda hasta salir de la pantalla */
+.juego-explosion-onda {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 6px solid var(--juego-blanco);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: juego-onda 1s steps(10) forwards;
+}
+
+/* Trozos de píxel: cada uno lleva su dirección, giro, tamaño y color (los pone el JS) */
+.juego-chispa {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--tam);
+    height: var(--tam);
+    margin: calc(var(--tam) / -2) 0 0 calc(var(--tam) / -2);
+    background: var(--color);
+    animation: juego-chispa 1.2s steps(12) forwards;
+}
+
+/* El contenido de la página se sacude al explotar */
+.juego-sacudida {
+    animation: juego-sacudida 0.9s steps(18);
+}
+
 /* ========== Animaciones (con pasos, como en las consolas antiguas) ========== */
 
 @keyframes juego-subir {
@@ -266,6 +326,100 @@
     }
 }
 
+@keyframes juego-destello {
+    0% {
+        background: var(--juego-blanco);
+        opacity: 1;
+    }
+    30% {
+        background: var(--juego-dorado);
+        opacity: 1;
+    }
+    60% {
+        background: var(--juego-coral);
+        opacity: 0.8;
+    }
+    100% {
+        background: var(--juego-morado-oscuro);
+        opacity: 0;
+    }
+}
+
+@keyframes juego-bola {
+    from {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    60% {
+        transform: scale(14);
+        opacity: 1;
+    }
+    to {
+        transform: scale(22);
+        opacity: 0;
+    }
+}
+@keyframes juego-bola {
+    from {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+    60% {
+        transform: scale(14);
+        opacity: 1;
+    }
+    to {
+        transform: scale(22);
+        opacity: 0;
+    }
+}
+
+@keyframes juego-onda {
+    from {
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+    }
+    to {
+        width: 200vmax;
+        height: 200vmax;
+        opacity: 0;
+    }
+}
+
+@keyframes juego-chispa {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    to {
+        transform: translate(var(--dx), var(--dy)) rotate(var(--giro));
+        opacity: 0;
+    }
+}
+
+@keyframes juego-sacudida {
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+    20% {
+        transform: translate(-14px, 8px);
+    }
+    40% {
+        transform: translate(12px, -10px);
+    }
+    60% {
+        transform: translate(-9px, -6px);
+    }
+    80% {
+        transform: translate(7px, 5px);
+    }
+}
+
 /* Quien prefiere menos movimiento (ajuste del sistema) no ve animaciones */
 @media (prefers-reduced-motion: reduce) {
     .juego-marcador,
@@ -273,7 +427,17 @@
     .juego-aviso,
     .juego-aviso svg,
     .juego-ventana,
-    .juego-titulo {
+    .juego-explosion-bola,
+    .juego-explosion-onda,
+    .juego-chispa .juego-titulo {
+        animation: none;
+    }
+    .juego-ventana,
+    .juego-titulo,
+    .juego-explosion-destello,
+    .juego-explosion-bola,
+    .juego-chispa,
+    .juego-sacudida {
         animation: none;
     }
 }

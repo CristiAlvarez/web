@@ -58,6 +58,26 @@ const DURACION_AVISO = 1200;
 const DURACION_AVISO_FALLO = 3000;
 
 /**
+ * Milisegundos que dura la explosión antes de mostrar la ventana «¡BOTARATE!».
+ * Si se cambia, cambiar también las animaciones .juego-explosion-* y
+ * .juego-chispa en marioValidaciones.css.
+ * @type {number}
+ */
+const DURACION_EXPLOSION = 1300;
+
+/**
+ * Trozos de píxel que salen disparados en la explosión.
+ * @type {number}
+ */
+const NUM_CHISPAS = 40;
+
+/**
+ * Colores de los trozos de la explosión (blanco y paleta del logo).
+ * @type {string[]}
+ */
+const COLORES_EXPLOSION = ["#ffffff", "#eece80", "#e67f7f", "#e0b33f", "#670b9e"];
+
+/**
  * Palabras de ánimo: se elige una al azar en cada acierto.
  * @type {string[]}
  */
@@ -131,6 +151,13 @@ let sonidoActivo = true;
  * @type {AudioContext | null}
  */
 let audio = null;
+
+/**
+ * Temporizador que muestra la ventana «¡BOTARATE!» al acabar la explosión.
+ * Se guarda para poder cancelarlo si se pulsa Borrar durante la explosión.
+ * @type {number | null}
+ */
+let temporizadorExplosion = null;
 
 // ─────────────────────────────────────────────────────────────
 //      --- Dibujar píxeles ---
@@ -234,6 +261,55 @@ function cambiarSonido() {
     sonidoActivo = !sonidoActivo;
     boton.textContent = sonidoActivo ? "SONIDO: SÍ" : "SONIDO: NO";
     boton.setAttribute("aria-pressed", sonidoActivo ? "true" : "false");
+}
+
+/**
+ * Hace sonar una explosión: ruido blanco que se va apagando y volviendo grave.
+ *
+ * @returns {void}
+ */
+function sonarExplosion() {
+    const duracion = 1.1;
+    let ruido;
+    let datos;
+    let i;
+    let fuente;
+    let filtro;
+    let volumen;
+    let inicio;
+
+    if (!sonidoActivo) {
+        return;
+    }
+
+    if (audio === null) {
+        audio = new AudioContext();
+    }
+
+    inicio = audio.currentTime;
+    ruido = audio.createBuffer(1, Math.floor(audio.sampleRate * duracion), audio.sampleRate);
+    datos = ruido.getChannelData(0);
+
+    for (i = 0; i < datos.length; i++) {
+        datos[i] = Math.random() * 2 - 1;
+    }
+
+    fuente = audio.createBufferSource();
+    fuente.buffer = ruido;
+
+    filtro = audio.createBiquadFilter();
+    filtro.type = "lowpass";
+    filtro.frequency.setValueAtTime(3000, inicio);
+    filtro.frequency.exponentialRampToValueAtTime(80, inicio + duracion);
+
+    volumen = audio.createGain();
+    volumen.gain.setValueAtTime(0.18, inicio);
+    volumen.gain.exponentialRampToValueAtTime(0.001, inicio + duracion);
+
+    fuente.connect(filtro);
+    filtro.connect(volumen);
+    volumen.connect(audio.destination);
+    fuente.start(inicio);
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -434,12 +510,105 @@ function perderVida(campo) {
 }
 
 /**
- * Muestra la ventana «¡BOTARATE!» con el último mensaje de error.
+ * Se acaban las vidas: la pantalla explota y, al terminar la explosión,
+ * aparece la ventana «¡BOTARATE!». Con «reducir movimiento» activado en el
+ * sistema no hay explosión: la ventana sale directamente.
  *
  * @param {HTMLElement} campo - Campo con el que se ha perdido la última vida.
  * @returns {void}
  */
 function terminarPartida(campo) {
+    partidaTerminada = true;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        mostrarVentanaFin(campo);
+        return;
+    }
+
+    explotarPantalla();
+
+    temporizadorExplosion = setTimeout(() => {
+        limpiarExplosion();
+        mostrarVentanaFin(campo);
+    }, DURACION_EXPLOSION);
+}
+
+/**
+ * Lanza la explosión: destello, bola de fuego, trozos de píxel disparados en
+ * todas direcciones, sacudida del contenido y sonido.
+ *
+ * @returns {void}
+ */
+function explotarPantalla() {
+    const explosion = document.createElement("div");
+    const destello = document.createElement("div");
+    const bola = document.createElement("div");
+    const onda = document.createElement("div");
+    const principal = document.querySelector("main");
+    const alcance = Math.max(window.innerWidth, window.innerHeight) * 0.6;
+    let i;
+    let chispa;
+    let angulo;
+    let distancia;
+
+    explosion.className = "juego-explosion";
+    explosion.setAttribute("aria-hidden", "true");
+    destello.className = "juego-explosion-destello";
+    bola.className = "juego-explosion-bola";
+    onda.className = "juego-explosion-onda";
+    explosion.append(destello, bola, onda);
+
+    for (i = 0; i < NUM_CHISPAS; i++) {
+        chispa = document.createElement("span");
+        angulo = Math.random() * Math.PI * 2;
+        distancia = (0.35 + Math.random() * 0.65) * alcance;
+
+        chispa.className = "juego-chispa";
+        chispa.style.setProperty("--dx", Math.round(Math.cos(angulo) * distancia) + "px");
+        chispa.style.setProperty("--dy", Math.round(Math.sin(angulo) * distancia) + "px");
+        chispa.style.setProperty("--giro", Math.round(Math.random() * 720 - 360) + "deg");
+        chispa.style.setProperty("--tam", 6 + Math.floor(Math.random() * 5) * 4 + "px");
+        chispa.style.setProperty("--color", COLORES_EXPLOSION[Math.floor(Math.random() * COLORES_EXPLOSION.length)]);
+        explosion.appendChild(chispa);
+    }
+
+    document.body.appendChild(explosion);
+
+    if (principal !== null) {
+        principal.classList.add("juego-sacudida");
+    }
+
+    sonarExplosion();
+}
+
+/**
+ * Quita la explosión de la pantalla y cancela su temporizador.
+ *
+ * @returns {void}
+ */
+function limpiarExplosion() {
+    const explosion = document.querySelector(".juego-explosion");
+    const principal = document.querySelector("main");
+
+    clearTimeout(temporizadorExplosion);
+    temporizadorExplosion = null;
+
+    if (explosion !== null) {
+        explosion.remove();
+    }
+
+    if (principal !== null) {
+        principal.classList.remove("juego-sacudida");
+    }
+}
+
+/**
+ * Muestra la ventana «¡BOTARATE!» con el último mensaje de error.
+ *
+ * @param {HTMLElement} campo - Campo con el que se ha perdido la última vida.
+ * @returns {void}
+ */
+function mostrarVentanaFin(campo) {
     const fondo = document.createElement("div");
     const ventana = document.createElement("div");
     const titulo = document.createElement("p");
@@ -448,7 +617,6 @@ function terminarPartida(campo) {
     const boton = document.createElement("button");
     const mensaje = document.querySelector("#errores").textContent;
 
-    partidaTerminada = true;
     sonar(SONIDOS.finPartida);
 
     fondo.className = "juego-fondo";
@@ -482,7 +650,6 @@ function terminarPartida(campo) {
     document.body.appendChild(fondo);
     boton.focus();
 }
-
 /**
  * Cierra la ventana «¡BOTARATE!», devuelve las vidas y lleva el cursor al campo.
  *
@@ -507,6 +674,8 @@ function volverAJugar(fondo, campo) {
  */
 function reiniciarJuego() {
     const fondo = document.querySelector(".juego-fondo");
+
+    limpiarExplosion();
 
     if (fondo !== null) {
         fondo.remove();
