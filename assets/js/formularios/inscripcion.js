@@ -1,98 +1,329 @@
-function estaVacio(texto) {
-    return texto === "";
-}
+/**
+ * @file inscripcion.js
+ * Validación del formulario de inscripción: #nombre, #apellidos, #telefono y #cp.
+ * Es el único script que se carga desde inscripcion.html.
+ *
+ * - Muestra UN solo error (el primero) en <output id="errores">.
+ * - Marca cada campo validado con aria-invalid="true" (error) o "false" (correcto).
+ *   El color de fondo (rojo o verde claro) lo pone formularios.css.
+ * - Se valida al enviar (submit) y al salir de cada campo (focusout).
+ * - En el HTML, cada campo lleva una clase según su TIPO de validación:
+ *   nombre y apellidos → class="validar-texto"     → validarTexto.js
+ *   teléfono           → class="validar-telefono"  → validarTelefono.js
+ *   código postal      → class="validar-cp"        → validarCp.js
+ *
+ * Las reglas de cada campo están en su propio archivo; los patrones y las
+ * funciones pequeñas (leer, estaVacio…), en utils.js.
+ *
+ * Reglas del script:
+ * - Todas las funciones se declaran con "function" y tienen nombre.
+ * - Las funciones flecha (=>) solo se usan en los eventos.
+ * - Las constantes y variables se declaran al principio del script
+ *   y al principio de cada función.
+ *
+ * Es un módulo (se carga con type="module" o con import): funciona siempre
+ * en modo estricto, así que no hace falta escribir "use strict".
+ */
 
-function tieneLongitudCorrecta(texto) {
-    return texto.length >= 2 && texto.length <= 50;
-}
+// ─────────────────────────────────────────────────────────────
+//      --- Importaciones ---
+// ─────────────────────────────────────────────────────────────
 
-function tieneSoloLetras(texto) {
-    const patron = /^[a-zA-ZáéíóúÁÉÍÓÚàèòÀÈÒïÏüÜñÑçÇ' -]+$/;
+import { validarTexto } from "./validar/validarTexto.js";
+import { validarTelefono } from "./validar/validarTelefono.js";
+import { validarCp } from "./validar/validarCp.js";
 
-    return patron.test(texto);
-}
+// ─────────────────────────────────────────────────────────────
+//      --- Constantes y variables del script ---
+// ─────────────────────────────────────────────────────────────
 
-function obtenerError(nombre) {
-    if (estaVacio(nombre)) {
-        return "El nombre es obligatorio";
+/**
+ * Tabla que une cada clase del HTML con la función que la valida.
+ * La función va SIN paréntesis: se guarda, no se ejecuta.
+ * Las tres funciones llegan con import, que se resuelve antes de ejecutar
+ * nada: por eso la tabla ya puede usarlas aquí arriba.
+ *
+ * Para validar un campo nuevo: se escribe su archivo con una función que
+ * devuelva "" o el mensaje, se importa arriba, se añade aquí una fila con
+ * su clase y se pone esa clase al campo en el HTML.
+ * @type {{clase: string, validar: function(HTMLInputElement): string}[]}
+ */
+const VALIDACIONES = [
+    { clase: ".validar-texto", validar: validarTexto }, // #nombre, #apellidos
+    { clase: ".validar-telefono", validar: validarTelefono }, // #telefono
+    { clase: ".validar-cp", validar: validarCp }, // #cp
+];
+
+/**
+ * Bandera: vale true mientras el script mueve el cursor a un campo con error.
+ * Sirve para que el "focusout" que provoca ese movimiento no borre el mensaje.
+ * @type {boolean}
+ */
+let enfocandoPorError = false;
+
+// ─────────────────────────────────────────────────────────────
+//      --- Buscar errores ---
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Indica si un campo tiene alguna función de validación en la tabla VALIDACIONES.
+ * Un campo puede llevar una clase "validar-…" que todavía no tiene función
+ * (por ejemplo, #dni con "validar-dni"): ese campo no se valida ni se colorea.
+ *
+ * @param {Element} campo - Elemento del formulario.
+ * @returns {boolean} true si alguna clase del campo está en VALIDACIONES.
+ * @example
+ * tieneValidacion(document.querySelector("#telefono")); // true
+ * tieneValidacion(document.querySelector("#dni"));    // false
+ */
+function tieneValidacion(campo) {
+    let i;
+
+    for (i = 0; i < VALIDACIONES.length; i++) {
+        if (campo.matches(VALIDACIONES[i].clase)) {
+            return true;
+        }
     }
 
-    if (!tieneLongitudCorrecta(nombre)) {
-        return "El nombre debe tener entre 2 y 50 caracteres";
-    }
+    return false;
+}
 
-    if (!tieneSoloLetras(nombre)) {
-        return "El nombre solo puede tener letras, espacios, guiones y apóstrofes";
+/**
+ * Devuelve el primer error de UN campo.
+ * Recorre la tabla VALIDACIONES y ejecuta la función de cada clase que tenga el campo.
+ *
+ * @param {HTMLInputElement} campo - Campo que se valida.
+ * @returns {string} El mensaje del primer error, o "" si no tiene ninguno.
+ */
+function errorDeCampo(campo) {
+    let i;
+    let validacion;
+    let mensaje;
+
+    for (i = 0; i < VALIDACIONES.length; i++) {
+        validacion = VALIDACIONES[i];
+
+        if (campo.matches(validacion.clase)) {
+            mensaje = validacion.validar(campo);
+
+            if (mensaje !== "") {
+                return mensaje;
+            }
+        }
     }
 
     return "";
 }
 
-function validarNombre() {
-    const campo = document.querySelector("#nombre");
-    const salida = document.querySelector("#error-nombre");
-    const nombre = campo.value.trim();
+/**
+ * Recorre los campos del formulario en el orden de la página
+ * y devuelve el primero que tiene error.
+ * Cada campo que comprueba queda marcado en verde o en rojo (marcarCampo).
+ * Los campos que hay después del primer error no se comprueban ni se marcan.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se valida.
+ * @returns {{campo: HTMLInputElement, mensaje: string} | null}
+ *   El campo con error y su mensaje, o null si no hay ningún error.
+ */
+function buscarPrimerError(formulario) {
+    const campos = formulario.querySelectorAll('[class*="validar-"]');
+    let i;
+    let mensaje;
 
-    const error = obtenerError(nombre);
-    if (error !== "") {
-        salida.textContent = error;
-        campo.setAttribute("aria-invalid", "true"); // avisa a los lectores de pantalla
-        return false;
+    for (i = 0; i < campos.length; i++) {
+        if (!tieneValidacion(campos[i])) {
+            continue; // sin función de validación: se salta
+        }
+
+        mensaje = errorDeCampo(campos[i]);
+        marcarCampo(campos[i], mensaje);
+
+        if (mensaje !== "") {
+            return { campo: campos[i], mensaje: mensaje };
+        }
     }
 
-    salida.textContent = "Nombre correcto";
-    campo.setAttribute("aria-invalid", "false");
-    return true;
+    return null;
 }
 
-function validarApellido() {
-    const campo = document.querySelector("#apellidos");
-    const salida = document.querySelector("#error-apellidos");
-    const apellidos = campo.value.trim();
+// ─────────────────────────────────────────────────────────────
+//      --- Mostrar y borrar el error en la <output> ---
+// ─────────────────────────────────────────────────────────────
 
-    const error = obtenerError(apellidos);
-    if (error !== "") {
-        salida.textContent = error;
-        campo.setAttribute("aria-invalid", "true");
-        return false;
+/**
+ * Escribe el mensaje de error en #errores, precedido del id del campo,
+ * y apunta en data-campo de qué campo es.
+ *
+ * @param {HTMLInputElement} campo - Campo que tiene el error.
+ * @param {string} mensaje - Mensaje de error.
+ * @returns {void}
+ * @example
+ * mostrarError(campo, "campo obligatorio"); // #errores: "nombre: campo obligatorio"
+ */
+function mostrarError(campo, mensaje) {
+    const salida = document.querySelector("#errores");
+
+    salida.textContent = campo.id + ": " + mensaje;
+    salida.dataset.campo = campo.id;
+}
+
+/**
+ * Borra el mensaje de #errores SOLO si es del campo indicado.
+ * Así, salir bien de un campo no borra el error que tenga otro.
+ *
+ * @param {HTMLInputElement} campo - Campo que ya es correcto.
+ * @returns {void}
+ */
+function limpiarError(campo) {
+    const salida = document.querySelector("#errores");
+
+    if (salida.dataset.campo === campo.id) {
+        salida.textContent = "";
+        delete salida.dataset.campo;
     }
-    salida.textContent = "Apellidos correctos";
-    campo.setAttribute("aria-invalid", "false");
-    return true;
 }
 
-function limpiarMensaje() {
-    document.querySelector("#nombre-mensaje").textContent = "";
-    document.querySelector("#nombre").removeAttribute("aria-invalid");
+/**
+ * Borra el mensaje de #errores, sea del campo que sea.
+ * Se usa al enviar sin errores y al pulsar Borrar.
+ *
+ * @returns {void}
+ */
+function limpiarTodo() {
+    const salida = document.querySelector("#errores");
+
+    salida.textContent = "";
+    delete salida.dataset.campo;
 }
 
-function prepararFormulario() {
+/**
+ * Marca un campo como correcto o incorrecto con el atributo aria-invalid.
+ * - aria-invalid="true"  → el CSS pone el fondo rojo claro.
+ * - aria-invalid="false" → el CSS pone el fondo verde claro.
+ * Los lectores de pantalla anuncian "no válido" cuando vale "true".
+ *
+ * @param {HTMLInputElement} campo - Campo que se acaba de validar.
+ * @param {string} mensaje - Mensaje de error, o "" si el campo es correcto.
+ * @returns {void}
+ * @example
+ * marcarCampo(campo, "");                  // aria-invalid="false" (verde)
+ * marcarCampo(campo, "campo obligatorio"); // aria-invalid="true"  (rojo)
+ */
+function marcarCampo(campo, mensaje) {
+    const esCorrecto = mensaje === "";
+
+    campo.setAttribute("aria-invalid", esCorrecto ? "false" : "true");
+}
+
+/**
+ * Quita la marca de color de todos los campos del formulario.
+ * Se usa al pulsar Borrar, para que los campos vuelvan a su aspecto inicial.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se ha vaciado.
+ * @returns {void}
+ */
+function desmarcarTodos(formulario) {
+    const marcados = formulario.querySelectorAll("[aria-invalid]");
+    let i;
+
+    for (i = 0; i < marcados.length; i++) {
+        marcados[i].removeAttribute("aria-invalid");
+    }
+}
+
+/**
+ * Mueve el cursor a un campo.
+ * Mientras lo hace, levanta la bandera enfocandoPorError para que el "focusout"
+ * del campo anterior no borre el mensaje que se acaba de mostrar.
+ *
+ * @param {HTMLInputElement} campo - Campo al que se lleva el cursor.
+ * @returns {void}
+ */
+function enfocarCampo(campo) {
+    enfocandoPorError = true; // levanto la bandera
+    campo.focus(); // aquí salta el focusout del campo anterior...
+    enfocandoPorError = false; // ...y ya ha terminado: bajo la bandera
+}
+
+// ─────────────────────────────────────────────────────────────
+//      --- Eventos ---
+//      Las funciones flecha solo aparecen aquí y llaman a funciones con nombre.
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Se ejecuta al pulsar Enviar.
+ * Busca el primer error de todo el formulario:
+ * - si no hay ninguno, borra el mensaje y deja que el formulario se envíe;
+ * - si hay uno, frena el envío, muestra el mensaje y lleva el cursor al campo.
+ *
+ * @param {HTMLFormElement} formulario - Formulario que se envía.
+ * @param {SubmitEvent} evento - Evento submit.
+ * @returns {void}
+ */
+function comprobarFormulario(formulario, evento) {
+    const error = buscarPrimerError(formulario);
+
+    if (error === null) {
+        limpiarTodo();
+        return; // sin errores: el formulario se envía
+    }
+
+    evento.preventDefault(); // hay un error: el formulario no se envía
+    mostrarError(error.campo, error.mensaje);
+    enfocarCampo(error.campo);
+}
+
+/**
+ * Se ejecuta al salir de cualquier campo del formulario.
+ * Valida solo el campo que se acaba de dejar, lo marca en verde o en rojo
+ * y muestra o borra su mensaje.
+ *
+ * @param {FocusEvent} evento - Evento focusout; evento.target es el campo que se deja.
+ * @returns {void}
+ */
+function comprobarCampoAlSalir(evento) {
+    const campo = evento.target;
+    let mensaje;
+
+    if (enfocandoPorError) {
+        return; // el foco lo ha movido el submit: no tocar el error
+    }
+
+    if (!tieneValidacion(campo)) {
+        return; // el campo no tiene validación
+    }
+
+    mensaje = errorDeCampo(campo);
+    marcarCampo(campo, mensaje);
+
+    if (mensaje === "") {
+        limpiarError(campo);
+    } else {
+        mostrarError(campo, mensaje);
+    }
+}
+
+/**
+ * Prepara el script: pone los escuchadores de eventos en el formulario.
+ * "focusout" es como blur, pero se propaga: un solo escuchador sirve para todos los campos.
+ *
+ * @returns {void}
+ */
+function iniciar() {
     const formulario = document.querySelector("#form-inscripcion");
-    const campo = document.querySelector("#nombre");
-    const apellidos = document.querySelector("#apellidos");
-
-    campo.addEventListener("blur", () => {
-        validarNombre();
-    });
-    apellidos.addEventListener("blur", () => {
-        validarApellido();
-    });
 
     formulario.addEventListener("submit", (evento) => {
-        if (!validarNombre()) {
-            evento.preventDefault(); // si hay un error, el formulario no se envía
-            campo.focus(); // lleva el cursor al campo que hay que corregir
-        }
+        comprobarFormulario(formulario, evento);
     });
 
-    // "reset": el usuario pulsa el botón de borrar
+    formulario.addEventListener("focusout", (evento) => {
+        comprobarCampoAlSalir(evento);
+    });
+
     formulario.addEventListener("reset", () => {
-        limpiarMensaje();
+        limpiarTodo();
+        desmarcarTodos(formulario);
     });
 }
 
-// 8. Punto de entrada del archivo
-function iniciar() {
-    prepararFormulario();
-}
 iniciar();
