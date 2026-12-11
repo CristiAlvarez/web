@@ -21,7 +21,11 @@ import {
     calcularMinimo, 
     calcularMaximo, 
     crearMensajeLongitud, 
-    PATRON_LETRAS 
+    PATRON_CARACTERES_NOMBRE,
+    PATRON_EMPIEZA_POR_LETRA,
+    PATRON_TERMINA_EN_LETRA,
+    PATRON_SEPARADORES_SEGUIDOS,
+    PATRON_LETRA_TRIPLE
 } from "./utils.js";
 
 /**
@@ -50,7 +54,7 @@ import {
  * validarTexto(campo); // "solo puede tener letras, espacios, guiones y apóstrofos"
  */
 export function validarTexto(campo) {
-    const texto = leer(campo);
+    const texto = leer(campo).normalize("NFC");
     const minimo = calcularMinimo(campo);
     const maximo = calcularMaximo(campo);
 
@@ -66,8 +70,24 @@ export function validarTexto(campo) {
         return crearMensajeLongitud(minimo, maximo);
     }
 
-    if (!PATRON_LETRAS.test(texto)) {
-        return "solo puede tener letras, espacios, guiones y apóstrofos";
+    if (!PATRON_CARACTERES_NOMBRE.test(texto)) {
+        return "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos";
+    }
+
+    if (!PATRON_EMPIEZA_POR_LETRA.test(texto)) {
+        return "debe empezar por una letra";
+    }
+
+    if (!PATRON_TERMINA_EN_LETRA.test(texto)) {
+        return "debe terminar en una letra";
+    }
+
+    if (PATRON_SEPARADORES_SEGUIDOS.test(texto)) {
+        return "no puede tener dos espacios, guiones o apóstrofos seguidos";
+    }
+
+    if (PATRON_LETRA_TRIPLE.test(texto)) {
+        return "no puede repetir la misma letra tres veces seguidas";
     }
 
     return "";

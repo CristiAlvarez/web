@@ -67,6 +67,16 @@ export const PATRON_CP = /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/;
 export const LONGITUD_MAXIMA = 255;
 
 // ─────────────────────────────────────────────────────────────
+//      --- PATRONES UNICODE ---
+// ─────────────────────────────────────────────────────────────
+
+export const PATRON_CARACTERES_NOMBRE = /^[\p{Script=Latin}\p{M} '’-]+$/u;
+export const PATRON_EMPIEZA_POR_LETRA = /^\p{L}/u;
+export const PATRON_TERMINA_EN_LETRA = /[\p{L}\p{M}]$/u;
+export const PATRON_SEPARADORES_SEGUIDOS = /[ '’-]{2,}/;
+export const PATRON_LETRA_TRIPLE = /(\p{L})\1\1/iu;
+
+// ─────────────────────────────────────────────────────────────
 //      --- Funciones auxiliares ---
 // ─────────────────────────────────────────────────────────────
 

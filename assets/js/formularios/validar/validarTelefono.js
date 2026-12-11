@@ -21,7 +21,7 @@ import {
     calcularMinimo,
     calcularMaximo,
     crearMensajeLongitud,
-    PATRON_CP,
+    PATRON_TELEFONO
 } from "./utils.js";
 
 /**
