@@ -13,36 +13,56 @@
  * Es un módulo (se carga con type="module" o con import): funciona siempre
  * en modo estricto, así que no hace falta escribir "use strict".
  */
-
-import { leer, estaVacio, PATRON_TELEFONO } from "./utils.js";
+//prettier-ignore
+import {
+    leer,
+    estaVacio,
+    longitudCorrecta,
+    calcularMinimo,
+    calcularMaximo,
+    crearMensajeLongitud,
+    PATRON_CP,
+} from "./utils.js";
 
 /**
  * Valida un número de teléfono español sin prefijo ni espacios.
  *
  * Comprueba, en este orden:
- * 1. que no esté vacío;
- * 2. que sean 9 dígitos y el primero sea 6, 7, 8 o 9.
+ * 1. si está vacío: es un error si el campo es obligatorio (required);
+ *    si es opcional, es correcto y no se comprueba nada más;
+ * 2. que la longitud esté entre minlength y maxlength (en el HTML, 9 y 9);
+ * 3. que sean dígitos y el primero sea 6, 7, 8 o 9.
  *
- * La longitud la controla el patrón ({8} después del primer dígito):
- * a diferencia de validarTexto, esta función no lee maxlength.
+ * Los límites se leen del HTML con calcularMinimo y calcularMaximo (utils.js),
+ * igual que en validarTexto. Si la longitud no es la correcta, el mensaje lo dice
+ * («debe tener 9 caracteres») antes de mirar el patrón.
  *
- * @param {HTMLInputElement} campo - Campo del formulario. Solo se usa su valor (campo.value).
+ * @param {HTMLInputElement} campo - Campo del formulario. Se usan su valor (campo.value),
+ *   si es obligatorio (campo.required) y sus atributos minlength y maxlength.
  * @returns {string} El mensaje del primer error, o "" si el campo es correcto.
  * @example
  * // campo.value = "612345678"
  * validarTelefono(campo); // ""
+ * // campo.value = "61234"
+ * validarTelefono(campo); // "debe tener 9 caracteres"
  * // campo.value = "512345678"
  * validarTelefono(campo); // "debe tener 9 dígitos y empezar por 6, 7, 8 o 9"
  */
 export function validarTelefono(campo) {
     const texto = leer(campo);
+    const minimo = calcularMinimo(campo);
+    const maximo = calcularMaximo(campo);
 
     if (campo.required && estaVacio(texto)) {
         return "campo obligatorio";
     }
 
     if (estaVacio(texto)) {
-        return "campo obligatorio";
+        return ""; // opcional y vacío: no hay nada más que comprobar
+    }
+
+    if (!longitudCorrecta(texto, minimo, maximo)) {
+        return crearMensajeLongitud(minimo, maximo);
     }
 
     if (!PATRON_TELEFONO.test(texto)) {
