@@ -24,6 +24,7 @@ function longitudCorrecta(texto, minimo, maximo) {
 }
 
 function validarTexto(campo) {
+    console.log("---- validadTexto(): " + campo.value);
     const texto = leer(campo);
     const minimo = campo.minLength > 0 ? campo.minLength : 0;
     // esto es el if pero resumido:
@@ -43,7 +44,9 @@ function validarTexto(campo) {
 }
 
 function validarTelefono(campo) {
+    console.log("---- validarTelefono(): ");
     const texto = leer(campo);
+    console.log(texto);
 
     if (estaVacio(texto)) return "campo obligatorio";
     if (!PATRON_TELEFONO.test(texto)) return "debe tener 9 dígitos y empezar por 6, 7, 8 o 9";
@@ -80,9 +83,12 @@ const VALIDACIONES = [
 // Devuelve el primer error de UN campo ("" si no tiene ninguno)
 function errorDeCampo(campo) {
     for (let i = 0; i < VALIDACIONES.length; i++) {
+        console.log("---- errorDeCampo() ---- ");
         const validacion = VALIDACIONES[i];
+        console.log(i);
 
         if (campo.matches(validacion.clase)) {
+            console.log(validacion.clase);
             return validacion.validar(campo);
         }
     }
@@ -91,6 +97,7 @@ function errorDeCampo(campo) {
 
 // Recorre los campos en el orden de la página y devuelve el primero con error (o null)
 function buscarPrimerError(formulario) {
+    console.log("--- buscarPrimerError() ---");
     const campos = formulario.querySelectorAll('[class*="validar-"]');
 
     for (let i = 0; i < campos.length; i++) {
@@ -130,6 +137,7 @@ function enfocarCampo(campo) {
 
 // Al pulsar Enviar: muestra el primer error de todo el formulario
 function comprobarFormulario(formulario, evento) {
+    console.log("--- comprobarFormulario() ");
     const error = buscarPrimerError(formulario);
 
     if (error === null) {
@@ -153,10 +161,10 @@ function comprobarCampoAlSalir(evento) {
     const campo = evento.target;
     if (!campo.matches('[class*="validar-"]')) return; // el campo no tiene validación
 
-    // console.log("--- comprobarAlSalir() -----");
-    // console.log(campo);
-    // console.log(campo.value);
-    // console.log("----------------------");
+    console.log("--- comprobarAlSalir() -----");
+    console.log(campo);
+    console.log(campo.value);
+    console.log("----------------------");
 
     console.log("campo matches");
     console.log(campo.matches('[class*="validar-"]'));
