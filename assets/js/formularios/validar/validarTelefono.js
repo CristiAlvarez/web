@@ -54,7 +54,7 @@ export function validarTelefono(campo) {
     const maximo = calcularMaximo(campo);
 
     if (campo.required && estaVacio(texto)) {
-        return "campo obligatorio";
+        return "CAMPO OBLIGATORIO";
     }
 
     if (estaVacio(texto)) {
@@ -66,7 +66,7 @@ export function validarTelefono(campo) {
     }
 
     if (!PATRON_TELEFONO.test(texto)) {
-        return "debe tener 9 dígitos y empezar por 6, 7, 8 o 9";
+        return "El teléfono debe tener 9 dígitos y empezar por 6, 7, 8 o 9";
     }
 
     return "";

@@ -59,7 +59,7 @@ export function validarTexto(campo) {
     const maximo = calcularMaximo(campo);
 
     if (campo.required && estaVacio(texto)) {
-        return "campo obligatorio";
+        return "CAMPO OBLIGATORIO";
     }
 
     if (estaVacio(texto)) {
@@ -71,23 +71,23 @@ export function validarTexto(campo) {
     }
 
     if (!PATRON_CARACTERES_NOMBRE.test(texto)) {
-        return "solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofos";
+        return "Solo puede tener letras del alfabeto latino, espacios, guiones y apóstrofes";
     }
 
     if (!PATRON_EMPIEZA_POR_LETRA.test(texto)) {
-        return "debe empezar por una letra";
+        return "Debe empezar por una letra";
     }
 
     if (!PATRON_TERMINA_EN_LETRA.test(texto)) {
-        return "debe terminar en una letra";
+        return "Debe terminar en una letra";
     }
 
     if (PATRON_SEPARADORES_SEGUIDOS.test(texto)) {
-        return "no puede tener dos espacios, guiones o apóstrofos seguidos";
+        return "No puede tener dos espacios, guiones o apóstrofos seguidos";
     }
 
     if (PATRON_LETRA_TRIPLE.test(texto)) {
-        return "no puede repetir la misma letra tres veces seguidas";
+        return "No puede repetir la misma letra tres veces seguidas";
     }
 
     return "";

@@ -54,7 +54,7 @@ export function validarCp(campo) {
     const maximo = calcularMaximo(campo);
 
     if (campo.required && estaVacio(texto)) {
-        return "campo obligatorio";
+        return "CAMPO OBLIGATORIO";
     }
 
     if (estaVacio(texto)) {
@@ -66,7 +66,7 @@ export function validarCp(campo) {
     }
 
     if (!PATRON_CP.test(texto)) {
-        return "debe tener 5 dígitos y empezar por 01 a 52";
+        return "El código postal debe tener 5 dígitos y empezar por 01 a 52";
     }
 
     return "";

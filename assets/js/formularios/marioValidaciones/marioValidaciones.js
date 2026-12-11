@@ -81,8 +81,8 @@ const PIXELES_MONEDA = ["..XXXX..", ".XRRRRX.", "XRBRRRSX", "XRBRRRSX", "XRBRRRS
  * @type {Object<string, Object<string, string>>}
  */
 const COLORES = {
-    corazon: { X: "#2b0a0a", R: "#e8283c", B: "#ffd0d6" },
-    moneda: { X: "#5a3a00", R: "#ffc61a", B: "#fff3a8", S: "#d18b00" },
+    corazon: { X: "#3a0560", R: "#e67f7f", B: "#fbdada" },
+    moneda: { X: "#8a5f12", R: "#eece80", B: "#fff7e0", S: "#e0b33f" },
 };
 
 /**
@@ -460,7 +460,7 @@ function terminarPartida(campo) {
 
     titulo.id = "juego-titulo";
     titulo.className = "juego-titulo";
-    titulo.textContent = "¡ Te toca volver a empezar !";
+    titulo.textContent = "Te avisé antes de empezar, y ahora....";
 
     subtitulo.className = "juego-subtitulo";
     subtitulo.textContent = "Te has quedado sin vidas";
