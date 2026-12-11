@@ -37,6 +37,10 @@ import { leer, estaVacio, PATRON_TELEFONO } from "./utils.js";
 export function validarTelefono(campo) {
     const texto = leer(campo);
 
+    if (campo.required && estaVacio(texto)) {
+        return "campo obligatorio";
+    }
+
     if (estaVacio(texto)) {
         return "campo obligatorio";
     }

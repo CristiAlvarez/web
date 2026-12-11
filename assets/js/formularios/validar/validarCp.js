@@ -36,6 +36,10 @@ import { leer, estaVacio, PATRON_CP } from "./utils.js";
 export function validarCp(campo) {
     const texto = leer(campo);
 
+    if (campo.required && estaVacio(texto)) {
+        return "campo obligatorio";
+    }
+
     if (estaVacio(texto)) {
         return "campo obligatorio";
     }

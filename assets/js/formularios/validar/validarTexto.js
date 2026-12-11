@@ -43,6 +43,10 @@ export function validarTexto(campo) {
     const minimo = campo.minLength > 0 ? campo.minLength : 0;
     const maximo = campo.maxLength > 0 ? campo.maxLength : Infinity;
 
+    if (campo.required && estaVacio(texto)) {
+        return "campo obligatorio";
+    }
+
     if (estaVacio(texto)) {
         return "campo obligatorio";
     }

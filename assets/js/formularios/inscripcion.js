@@ -6,6 +6,7 @@
  * - Muestra UN solo error (el primero) en <output id="errores">.
  * - Marca cada campo validado con aria-invalid="true" (error) o "false" (correcto).
  *   El color de fondo (rojo o verde claro) lo pone formularios.css.
+ *   Un campo opcional (sin required) que se deja vacío no se colorea.
  * - Se valida al enviar (submit) y al salir de cada campo (focusout).
  * - En el HTML, cada campo lleva una clase según su TIPO de validación:
  *   nombre y apellidos → class="validar-texto"     → validarTexto.js
@@ -32,6 +33,7 @@
 import { validarTexto } from "./validar/validarTexto.js";
 import { validarTelefono } from "./validar/validarTelefono.js";
 import { validarCp } from "./validar/validarCp.js";
+import { leer, estaVacio } from "./validar/utils.js";
 
 // ─────────────────────────────────────────────────────────────
 //      --- Constantes y variables del script ---
@@ -200,6 +202,9 @@ function limpiarTodo() {
  * Marca un campo como correcto o incorrecto con el atributo aria-invalid.
  * - aria-invalid="true"  → el CSS pone el fondo rojo claro.
  * - aria-invalid="false" → el CSS pone el fondo verde claro.
+ * - Sin aria-invalid     → sin color. Es lo que pasa con un campo opcional
+ *                          (sin required) que se ha dejado vacío: no hay nada
+ *                          que dar por bueno ni por malo.
  * Los lectores de pantalla anuncian "no válido" cuando vale "true".
  *
  * @param {HTMLInputElement} campo - Campo que se acaba de validar.
@@ -208,9 +213,17 @@ function limpiarTodo() {
  * @example
  * marcarCampo(campo, "");                  // aria-invalid="false" (verde)
  * marcarCampo(campo, "campo obligatorio"); // aria-invalid="true"  (rojo)
+ * * // campo opcional y vacío:
+ * marcarCampo(campo, "");                  // sin aria-invalid (sin color)
  */
 function marcarCampo(campo, mensaje) {
     const esCorrecto = mensaje === "";
+    const esOpcionalVacio = !campo.required && estaVacio(leer(campo));
+
+    if (esOpcionalVacio) {
+        campo.removeAttribute("aria-invalid");
+        return;
+    }
 
     campo.setAttribute("aria-invalid", esCorrecto ? "false" : "true");
 }
