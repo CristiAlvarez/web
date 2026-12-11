@@ -119,3 +119,93 @@ form.form p#errores.danger {
     display: block;
     color: tomato;
 }
+
+/* Reglas comunes a input, textarea y select */
+& :is(input, textarea, select) {
+    margin-top: 1em;
+
+    &:focus {
+        outline: none;
+        background-color: lightyellow;
+    }
+
+    /* Validación incorrecta: fondo rojo claro (lo marca JS con aria-invalid="true") */
+    &[aria-invalid="true"] {
+        border: 2px solid var(--color-error);
+        background-color: var(--fondo-error);
+    }
+}
+/* Un campo ya coloreado no muestra el amarillo del foco:
+           se indica el foco con un contorno para no perderlo de vista */
+&[aria-invalid]:focus {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+}
+
+& :is(input, textarea) {
+    padding: 0.2em 0.5em;
+    line-height: 2.5;
+
+    &::placeholder {
+        color: lightgrey;
+    }
+
+    &:focus::placeholder {
+        color: transparent;
+    }
+}
+
+& select {
+    padding: 0.5em 1em;
+    min-width: 15em;
+    max-width: 100%;
+    font: inherit;
+    border: var(--borde-control);
+    border-radius: var(--radio);
+    background-color: var(--fondo-control);
+    cursor: pointer;
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    & option {
+        padding: 0.5em;
+
+        /* "-- Seleccione una opción --" (value="") en gris */
+        &[value=""] {
+            color: grey;
+        }
+    }
+}
+
+/* ========== Mensajes ========== */
+& p.info {
+    text-align: left;
+}
+
+/* Error de validación junto a cada campo */
+& .error {
+    display: block;
+    min-height: 1.2em;
+    margin-top: 0.5em;
+    font-size: 0.9rem;
+    color: var(--color-error);
+}
+
+/* Mensaje global del formulario */
+& p#errores {
+    display: none;
+    text-align: center;
+
+    &.success {
+        display: block;
+        color: green;
+    }
+
+    &.danger {
+        display: block;
+        color: tomato;
+    }
+}

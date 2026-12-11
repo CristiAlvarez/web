@@ -94,4 +94,11 @@
 
     --ca-footer-bg: #680b9e7e;
     --ca-a-color-footer: #680b9eab;
+
+    --color-error: #9e0b0bab;
+    --fondo-error: #ff17172a; /* rojo claro */
+    --color-foco: #2d5fa8;
+    --fondo-control: hsla(0, 0%, 100%, 0.6);
+    --borde-control: 1px solid grey;
+    --radio: 5px;
 }
