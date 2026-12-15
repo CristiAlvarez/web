@@ -72,3 +72,33 @@ ul.galeria {
         background-image: var(--ca-img-galeria-5);
     }
 }
+
+.imagen-js-1 {
+    &::before {
+        background-image: var(--ca-img-galeria-js1);
+    }
+}
+
+.imagen-js-2 {
+    &::before {
+        background-image: var(--ca-img-galeria-js2);
+    }
+}
+
+.imagen-js-3 {
+    &::before {
+        background-image: var(--ca-img-galeria-js3);
+    }
+}
+
+.imagen-js-4 {
+    &::before {
+        background-image: var(--ca-img-galeria-js4);
+    }
+}
+
+.imagen-js-5 {
+    &::before {
+        background-image: var(--ca-img-galeria-js5);
+    }
+}
