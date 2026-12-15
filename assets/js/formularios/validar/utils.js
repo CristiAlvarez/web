@@ -4,6 +4,7 @@
  * No tocan la página: reciben un dato y devuelven un resultado.
  *
  * - Los patrones (expresiones regulares) de todos los campos.
+ *   Los de nombre y apellidos usan Unicode (\p{…}), por eso llevan la bandera u.
  * - LONGITUD_MAXIMA: el máximo de caracteres si un campo no tiene maxlength.
  * - leer, estaVacio y longitudCorrecta.
  * - calcularMinimo, calcularMaximo y crearMensajeLongitud: leen los límites
@@ -16,15 +17,58 @@
  * en modo estricto, así que no hace falta escribir "use strict".
  */
 
+// import { PATRON_DNI, PATRON_NIE, LETRAS_DNI, NUMEROS_NIE } from "./utils.js";
+
 // ─────────────────────────────────────────────────────────────
 //      --- Patrones de validación ---
 // ─────────────────────────────────────────────────────────────
 
 /**
- * Letras (con tildes, diéresis, ñ y ç), espacios, guiones y apóstrofos.
+ * Nombre y apellidos: caracteres permitidos.
+ * - \p{Script=Latin} → cualquier letra del alfabeto latino, en cualquier idioma:
+ *                       á, ñ, ç, ü, ł, ø, ß, ª… (no admite cirílico, griego, chino…).
+ * - \p{M}             → marcas que se combinan con una letra (una tilde escrita aparte).
+ * - ' ’               → apóstrofo recto (teclado) y curvo (autocorrector del móvil).
+ * - espacio y guion.
+ * La bandera u (Unicode) es obligatoria para usar \p{…}.
+ *
+ * Para aceptar letras de cualquier alfabeto, cambiar \p{Script=Latin} por \p{L}:
+ *   /^[\p{L}\p{M} '’-]+$/u
  * @type {RegExp}
  */
-export const PATRON_LETRAS = /^[a-zA-ZáéíóúÁÉÍÓÚàèòÀÈÒïÏüÜñÑçÇ' -]+$/;
+export const PATRON_CARACTERES_NOMBRE = /^[\p{Script=Latin}\p{M} '’-]+$/u;
+
+/**
+ * Nombre y apellidos: el primer carácter es una letra (no un guion ni un apóstrofo).
+ * \p{L} = cualquier letra.
+ * @type {RegExp}
+ */
+export const PATRON_EMPIEZA_POR_LETRA = /^\p{L}/u;
+
+/**
+ * Nombre y apellidos: el último carácter es una letra (o una tilde que va con ella).
+ * @type {RegExp}
+ */
+export const PATRON_TERMINA_EN_LETRA = /[\p{L}\p{M}]$/u;
+
+/**
+ * Nombre y apellidos: dos separadores seguidos (espacio, guion o apóstrofo).
+ * Encaja con "Ana  María", "Ana--María", "Ana -María"… Si encaja, es un error.
+ * - [ '’-] → un separador.
+ * - {2,}   → dos o más seguidos.
+ * @type {RegExp}
+ */
+export const PATRON_SEPARADORES_SEGUIDOS = /[ '’-]{2,}/;
+
+/**
+ * Nombre y apellidos: la misma letra tres veces seguidas ("Annna", "aaaa").
+ * Si encaja, es un error: suele ser una tecla pulsada de más.
+ * - (\p{L}) → una letra, que se guarda como grupo 1.
+ * - \1\1    → el grupo 1 otras dos veces.
+ * - i       → sin distinguir mayúsculas ("Aaa" también cuenta).
+ * @type {RegExp}
+ */
+export const PATRON_LETRA_TRIPLE = /(\p{L})\1\1/iu;
 
 /**
  * 9 dígitos; el primero es 6, 7, 8 o 9.
@@ -54,6 +98,16 @@ export const PATRON_TELEFONO = /^[6789]\d{8}$/;
  */
 export const PATRON_CP = /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/;
 
+/**
+ * Correo electrónico: algo@algo.algo, sin espacios.
+ * - [^\s@]+   → uno o más caracteres que no son espacios ni @.
+ * - @         → una arroba.
+ * - \.[^\s@]{2,} → un punto y al menos dos caracteres (es, com, info…).
+ * Es un patrón sencillo: comprueba la forma, no que el correo exista.
+ * @type {RegExp}
+ */
+export const PATRON_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 // ─────────────────────────────────────────────────────────────
 //      --- Longitud máxima por defecto ---
 // ─────────────────────────────────────────────────────────────
@@ -66,15 +120,72 @@ export const PATRON_CP = /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/;
  */
 export const LONGITUD_MAXIMA = 255;
 
-// ─────────────────────────────────────────────────────────────
-//      --- PATRONES UNICODE ---
-// ─────────────────────────────────────────────────────────────
+/**
+ * Contraseña: al menos una letra mayúscula, de cualquier idioma (también Ñ, Ç…).
+ * - \p{Lu} → una letra mayúscula (Letter, uppercase).
+ * - Sin ^ ni $: basta con que haya UNA en cualquier sitio.
+ * La bandera u (Unicode) es obligatoria para usar \p{…}.
+ * @type {RegExp}
+ */
+export const PATRON_MAYUSCULA = /\p{Lu}/u;
 
-export const PATRON_CARACTERES_NOMBRE = /^[\p{Script=Latin}\p{M} '’-]+$/u;
-export const PATRON_EMPIEZA_POR_LETRA = /^\p{L}/u;
-export const PATRON_TERMINA_EN_LETRA = /[\p{L}\p{M}]$/u;
-export const PATRON_SEPARADORES_SEGUIDOS = /[ '’-]{2,}/;
-export const PATRON_LETRA_TRIPLE = /(\p{L})\1\1/iu;
+/**
+ * Contraseña: al menos una letra minúscula, de cualquier idioma (también ñ, ç…).
+ * - \p{Ll} → una letra minúscula (Letter, lowercase).
+ * @type {RegExp}
+ */
+export const PATRON_MINUSCULA = /\p{Ll}/u;
+
+/**
+ * Contraseña: al menos un número.
+ * - \d → un dígito del 0 al 9.
+ * @type {RegExp}
+ */
+export const PATRON_NUMERO = /\d/;
+
+/**
+ * Contraseña: al menos un carácter especial: ! @ # $ % & * ? - _ . , ; : …
+ * Cuenta como especial todo lo que NO es letra, número ni espacio:
+ * - [^ … ]  → cualquier carácter menos los de dentro;
+ * - \p{L}   → una letra de cualquier idioma;
+ * - \p{N}   → un número;
+ * - \s      → un espacio (un espacio no cuenta como carácter especial).
+ * @type {RegExp}
+ */
+export const PATRON_ESPECIAL = /[^\p{L}\p{N}\s]/u;
+
+/**
+ * DNI: 8 números y una letra mayúscula ("12345678Z").
+ * - (\d{8})  → el número; los paréntesis lo guardan para leerlo después.
+ * - ([A-Z])  → la letra de control.
+ * @type {RegExp}
+ */
+export const PATRON_DNI = /^(\d{8})([A-Z])$/;
+
+/**
+ * NIE (extranjeros residentes): X, Y o Z, 7 números y una letra ("X1234567L").
+ * - ([XYZ])  → la letra inicial, que luego se cambia por 0, 1 o 2.
+ * - (\d{7})  → el número.
+ * - ([A-Z])  → la letra de control.
+ * @type {RegExp}
+ */
+export const PATRON_NIE = /^([XYZ])(\d{7})([A-Z])$/;
+
+/**
+ * Letras de control del DNI, en orden: la posición es el resto de dividir
+ * el número entre 23. Es la tabla oficial del Ministerio del Interior:
+ * resto 0 → T, resto 1 → R, … resto 22 → E.
+ * Más info en:
+ * https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/dni/calculo-del-digito-de-control-del-nif-nie/
+ * @type {string}
+ */
+export const LETRAS_DNI = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+/**
+ * Número que sustituye a la letra inicial de un NIE para calcular su letra.
+ * @type {Object<string, string>}
+ */
+export const NUMEROS_NIE = { X: "0", Y: "1", Z: "2" };
 
 // ─────────────────────────────────────────────────────────────
 //      --- Funciones auxiliares ---
@@ -182,4 +293,47 @@ export function crearMensajeLongitud(minimo, maximo) {
     }
 
     return "debe tener entre " + minimo + " y " + maximo + " caracteres";
+}
+
+/**
+ * Separa un DNI o un NIE en su número y su letra de control.
+ * En un NIE, la letra inicial se cambia antes por su número (X → 0, Y → 1,
+ * Z → 2), como manda el algoritmo oficial.
+ *
+ * @param {string} texto - DNI o NIE en mayúsculas, sin espacios.
+ * @returns {{numero: number, letra: string} | null}
+ *   El número y la letra, o null si el texto no es ni un DNI ni un NIE.
+ * @example
+ * separarDni("12345678Z"); // { numero: 12345678, letra: "Z" }
+ * separarDni("X1234567L"); // { numero: 1234567, letra: "L" }   ("0" + "1234567")
+ * separarDni("Y1234567X"); // { numero: 11234567, letra: "X" }  ("1" + "1234567")
+ * separarDni("1234-678Z"); // null
+ */
+export function separarDni(texto) {
+    const dni = PATRON_DNI.exec(texto.toUpperCase());
+    const nie = PATRON_NIE.exec(texto.toUpperCase());
+
+    if (dni !== null) {
+        return { numero: Number(dni[1]), letra: dni[2] };
+    }
+
+    if (nie !== null) {
+        return { numero: Number(NUMEROS_NIE[nie[1]] + nie[2]), letra: nie[3] };
+    }
+
+    return null;
+}
+
+/**
+ * Calcula la letra de control de un número de DNI (o de NIE ya convertido):
+ * se divide entre 23 y el resto indica la posición en LETRAS_DNI.
+ * El operador % da el resto de una división.
+ *
+ * @param {number} numero - Número del DNI.
+ * @returns {string} La letra que le corresponde.
+ * @example
+ * calcularLetraDni(12345678); // "Z"  (12345678 % 23 = 14 → Z)
+ */
+export function calcularLetraDni(numero) {
+    return LETRAS_DNI[numero % 23];
 }

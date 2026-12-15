@@ -50,7 +50,7 @@
         <title>Validación de Formularios | UF1306</title>
     </head>
 
-    <body>
+    body>
         <header id="header"></header>
         <nav id="menu" class="principal" aria-label="Navegación principal"></nav>
 
@@ -62,7 +62,6 @@
 
                 <article class="cuestionario">
                     <h3>Validación de formulario</h3>
-                    <p><span class="icono-atencion" aria-hidden="true">☝️</span> Ten cuidado con los errores, o tendrás que volver a empezar <span aria-hidden="true">😉</span></p>
 
                     <form action="../../pages/enviado.html" method="get" class="form" id="form-inscripcion" novalidate>
                         <fieldset>
@@ -81,7 +80,7 @@
                                     </li>
                                     <li>
                                         <label for="dni">DNI o NIE</label>
-                                        <input type="text" name="dni" id="dni" class="validar-dni" maxlength="9" placeholder="12345678Z" required />
+                                        <input type="text" name="dni" id="dni" class="validar-dni" minlength="9" maxlength="9" pattern="[0-9]{8}[A-Za-z]|[XYZxyz][0-9]{7}[A-Za-z]" title="DNI: 8 números y una letra. NIE: X, Y o Z, 7 números y una letra" placeholder="12345678Z" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="ayuda-dni" required />
                                     </li>
                                     <li>
                                         <label for="fecha-nacimiento">Fecha de nacimiento</label>
@@ -95,7 +94,7 @@
                                 <ul>
                                     <li>
                                         <label for="telefono">Teléfono</label>
-                                        <input type="tel" name="telefono" id="telefono" class="validar-telefono" autocomplete="tel" maxlength="9" required />
+                                        <input type="tel" name="telefono" id="telefono" class="validar-telefono" autocomplete="tel" minlength="9" maxlength="9" required />
                                     </li>
                                     <li>
                                         <label for="email">Correo electrónico</label>
@@ -107,7 +106,7 @@
                                     </li>
                                     <li>
                                         <label for="cp">Código postal</label>
-                                        <input type="text" name="cp" id="cp" class="validar-cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required />
+                                        <input type="text" name="cp" id="cp" class="validar-cp" autocomplete="postal-code" inputmode="numeric" minlength="5" maxlength="5" required />
                                     </li>
                                     <li>
                                         <label for="provincia">Provincia</label>
@@ -175,7 +174,7 @@
                                 <ul>
                                     <li>
                                         <label for="password"> Contraseña (mínimo 8, con mayúscula, minúscula y número) </label>
-                                        <input type="password" name="password" id="password" class="validar-password" autocomplete="new-password" minlength="8" required />
+                                        <input type="password" name="password" id="password" class="validar-password" autocomplete="new-password" minlength="8" maxlength="64" title="Entre 8 y 64 caracteres, con al menos una mayúscula, una minúscula, un número y un carácter especial" required />
                                     </li>
                                     <li>
                                         <label for="password2">Repetir contraseña</label>
@@ -304,6 +303,7 @@
         <footer id="footer"></footer>
         <script type="module" src="../../assets/js/includes.html.js"></script>
         <script type="module" src="../../assets/js/formularios/inscripcion.js"></script>
+        <!-- marioValidaciones: borrando esta línea, el juego desaparece -->
         <script type="module" src="../../assets/js/formularios/marioValidaciones/marioValidaciones.js"></script>
     </body>
 </html>
