@@ -73,6 +73,12 @@ ul.galeria {
     }
 }
 
+.imagen-js-portada {
+    &::before {
+        background-image: var(--ca-imagen-js-portada);
+    }
+}
+
 .imagen-js-1 {
     &::before {
         background-image: var(--ca-img-galeria-js1);
