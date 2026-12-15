@@ -29,6 +29,54 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tourney:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
 
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        <!-- Atropos -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
+
+        <style>
+            .my-atropos {
+                /* width: min(100%, 500px); */
+                aspect-ratio: 16 / 9;
+                margin-inline: auto;
+            }
+
+            .my-atropos .fondo {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .my-atropos .figura {
+                position: absolute;
+                left: 35%;
+                bottom: 2%;
+                width: 20%;
+            }
+          
+            .my-atropos .titulo {
+                position: absolute;
+                left: 40%;
+                bottom: 60%;
+                width: 20%;
+            }
+        </style>
+
+        <script type="module">
+            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
+
+            document.querySelectorAll(".mi-atropos").forEach((el) => {
+                Atropos({ el, activeOffset: 40, rotateTouch: "scroll-y" });
+            });
+        </script>
+
+        <script type="module">
+            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
+
+            Atropos({
+                el: ".my-atropos",
+                activeOffset: 40,
+                rotateTouch: "scroll-y",
+            });
+        </script>
 
         <title>UF1306 | Efectos especiales</title>
     </head>
@@ -48,15 +96,32 @@
                     <h2 class="hvr-wobble-to-bottom-right">Imágenes con JS</h2>
                 </header>
 
-                <article class="galeria-flex">
-                    <h3 class="pechado">Jugando con JS</h3>
-                    <ul class="galeria">
+                <article class="atropos">
+                    <h3 class="pechado">Paralaje 3D por capas.</h3>
+
+                    <!-- main Atropos container (required), add your custom class here -->
+                    <div class="atropos my-atropos">
+                        <!-- scale container (required) -->
+                        <div class="atropos-scale">
+                            <!-- rotate container (required) -->
+                            <div class="atropos-rotate">
+                                <!-- inner container (required) -->
+                                <div class="atropos-inner">
+                                    <!-- put your custom content here -->
+                                    <img src="../../assets/img/img-js/efecto3d/paisaje-estilo-gato-suave.png" alt="Portada con efecto" class="fondo" data-atropos-offset="0" />
+                                    <img src="../../assets/img/img-js/efecto3d/gatonegro.png" alt="Portada con efecto" class="figura" data-atropos-offset="10" />
+                                    <img src="../../assets/svg/logo/logocuadrado-estilo-suave.svg" class="titulo" data-atropos-offset="10"></img>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <ul class="galeria">
                         <li>
                             <figure class="img-before imagen-js-portada">
                                 <figcaption>Portada</figcaption>
                             </figure>
                         </li>
-                    </ul>
+                    </ul> -->
                 </article>
 
                 <article class="galeria-flex">
