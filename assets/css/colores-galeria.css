@@ -1,0 +1,143 @@
+/* Colores adaptados a la galería JS (UF1306)
+   colores-galeria.js rellena --tono, --sat y --tono-2 con los colores de las fotos.
+   Aquí solo se decide la luminosidad, para que el texto siempre se lea. */
+
+:root {
+    --tono: 210;   /* valores de reserva si no se pueden leer las imágenes */
+    --sat: 45%;
+    --tono-2: 30;
+}
+
+/* La paleta se declara en body para que se recalcule cuando cambia --tono */
+body {
+    --fondo: hsl(var(--tono) var(--sat) 95%);
+    --superficie: hsl(var(--tono) var(--sat) 88%);
+    --principal: hsl(var(--tono) var(--sat) 28%);
+    --oscuro: hsl(var(--tono) var(--sat) 14%);
+    --acento: hsl(var(--tono-2) var(--sat) 35%);
+
+    background-color: var(--fondo);
+    color: var(--oscuro);
+}
+
+body,
+body #header,
+body #menu,
+body #menu ul,
+body #menu li,
+body #footer,
+body main.agua,
+body .galeria-flex {
+    transition: background-color 0.6s, color 0.6s, border-color 0.6s;
+}
+
+/* Cabecera (header.html) */
+body #header {
+    background: var(--principal);
+    color: var(--fondo);
+}
+
+body #header a,
+body #header h1 {
+    color: var(--fondo);
+}
+
+/* Menú (nav.html) */
+body #menu,
+body #menu nav.principal {
+    background: var(--oscuro);
+    color: var(--fondo);
+}
+
+body #menu ul,
+body #menu li {
+    background-color: var(--oscuro);
+    border-color: var(--principal);
+}
+
+body #menu a,
+body #menu label {
+    color: var(--fondo);
+}
+
+body #menu li:hover > a,
+body #menu li > a:focus-visible,
+body #menu label:hover {
+    background-color: var(--principal);
+    color: #fff;
+}
+
+/* Pie (footer.html) */
+body #footer {
+    background: var(--oscuro);
+    color: var(--fondo);
+    border-top: 6px solid var(--acento);
+}
+
+body #footer .contentinfo,
+body #footer .contentinfo article,
+body #footer address {
+    background: transparent;
+}
+
+body #footer .footer__legal {
+    background: var(--principal);
+}
+
+body #footer h2,
+body #footer h3,
+body #footer a,
+body #footer address span {
+    color: var(--fondo);
+}
+
+body #footer a.footer:hover,
+body #footer a.footer:focus-visible {
+    color: #fff;
+    text-decoration: underline;
+}
+
+body main.agua {
+    background-color: var(--fondo);
+}
+
+body main h2,
+body main h3 {
+    color: var(--principal);
+}
+
+body main a:hover,
+body main a:focus-visible {
+    color: var(--acento);
+}
+
+/* Galería */
+body .galeria-flex {
+    background-color: var(--superficie);
+    border-top: 6px solid var(--acento);
+    padding: 1.5rem;
+}
+
+/* Cada foto lleva el color de su propia imagen */
+body .galeria figure {
+    box-sizing: border-box; /* el borde no agranda la foto */
+    border: 4px solid hsl(var(--tono-foto, var(--tono)) var(--sat-foto, var(--sat)) 40%);
+    cursor: pointer;
+}
+
+body .galeria figcaption {
+    background-color: hsl(var(--tono-foto, var(--tono)) var(--sat-foto, var(--sat)) 22%);
+    color: #fff;
+}
+
+body .galeria figure:focus-visible {
+    outline: 3px solid var(--oscuro);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    body * {
+        transition: none !important;
+    }
+}
