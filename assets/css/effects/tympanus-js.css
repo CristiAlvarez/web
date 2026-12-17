@@ -3,6 +3,10 @@
 /* Efecto hover-effect (Codrops). Cargar después de estilos.css.
    Lo usa assets/js/effects/tympanus.js, que pone --proporcion en cada figura */
 
+:root {
+    --noscript-img-1: url(../../img/img-js/sinscript1.webp);
+    --noscript-img-2: url(../../img/img-js/sinscript2.webp);
+}
 section.tympanus-js {
     display: flex;
     flex-direction: column;
@@ -112,6 +116,71 @@ section.tympanus-js {
         }
 
         & .tympanus-js-item:nth-of-type(even) > .hover-js {
+            order: 1;
+        }
+    }
+}
+
+section.tympanus-js {
+    & noscript {
+        /* Con JS activo el navegador nunca lo muestra: estos estilos
+           solo se aplican con el JavaScript bloqueado */
+        display: block;
+
+        & > figure {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            margin: 0;
+            overflow: hidden;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-position: center;
+                background-size: cover;
+                transition: transform 0.2s ease;
+            }
+
+            &:hover::before {
+                transform: scale(1.2);
+            }
+            &.distorsion-1::before {
+                background-image: var(--noscript-img-1);
+            }
+            &.distorsion-2::before {
+                background-image: var(--noscript-img-2);
+            }
+
+            & figcaption {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+                box-sizing: border-box;
+                margin: 0;
+                padding: 16%;
+                background-color: rgb(0 0 0 / 0.35);
+                color: white;
+                font-size: clamp(2rem, 5vw, 4rem);
+                font-weight: 700;
+                line-height: 1;
+                text-align: left;
+            }
+        }
+
+        /* Oculta el .hover-js solo cuando el <noscript> trae su figure */
+        &:has(> figure) + figure {
+            display: none;
+        }
+    }
+
+    @media (width >= 48rem) {
+        & noscript {
+            align-self: flex-start;
+        }
+        & .tympanus-js-item:nth-of-type(even) > noscript {
             order: 1;
         }
     }
