@@ -27,56 +27,14 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tourney:ital,wdth,wght@0,75..125,100..900;1,75..125,100..900&display=swap" rel="stylesheet" />
-
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+
+        <!-- Hover Effect (Codrips) -->
+        <link rel="stylesheet" href="../../assets/css/effects/tympanus-js.css" />
+
         <!-- Atropos -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.css" />
-
-        <style>
-            .my-atropos {
-                /* width: min(100%, 500px); */
-                aspect-ratio: 16 / 9;
-                margin-inline: auto;
-            }
-
-            .my-atropos .fondo {
-                display: block;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-            .my-atropos .figura {
-                position: absolute;
-                left: 35%;
-                bottom: 2%;
-                width: 20%;
-            }
-          
-            .my-atropos .titulo {
-                position: absolute;
-                left: 40%;
-                bottom: 60%;
-                width: 20%;
-            }
-        </style>
-
-        <script type="module">
-            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
-
-            document.querySelectorAll(".mi-atropos").forEach((el) => {
-                Atropos({ el, activeOffset: 40, rotateTouch: "scroll-y" });
-            });
-        </script>
-
-        <script type="module">
-            import Atropos from "https://cdn.jsdelivr.net/npm/atropos@2.0.2/atropos.min.mjs";
-
-            Atropos({
-                el: ".my-atropos",
-                activeOffset: 40,
-                rotateTouch: "scroll-y",
-            });
-        </script>
+        <link rel="stylesheet" href="../../assets/css/effects/atropos.css" />
 
         <title>UF1306 | Efectos especiales</title>
     </head>
@@ -97,7 +55,7 @@
                 </header>
 
                 <article class="atropos">
-                    <h3 class="pechado">Paralaje 3D por capas.</h3>
+                    <h3>Paralaje 3D por capas.</h3>
 
                     <!-- main Atropos container (required), add your custom class here -->
                     <div class="atropos my-atropos">
@@ -108,9 +66,17 @@
                                 <!-- inner container (required) -->
                                 <div class="atropos-inner">
                                     <!-- put your custom content here -->
-                                    <img src="../../assets/img/img-js/efecto3d/paisaje-estilo-gato-suave.png" alt="Portada con efecto" class="fondo" data-atropos-offset="0" />
+                                    <!-- <img src="../../assets/img/img-js/efecto3d/paisaje-estilo-gato-suave.png" alt="Portada con efecto" class="fondo" data-atropos-offset="0" />
                                     <img src="../../assets/img/img-js/efecto3d/gatonegro.png" alt="Portada con efecto" class="figura" data-atropos-offset="10" />
-                                    <img src="../../assets/svg/logo/logocuadrado-estilo-suave.svg" class="titulo" data-atropos-offset="10"></img>
+                                    <img src="../../assets/svg/logo/logocuadrado-estilo-suave.svg" class="titulo" data-atropos-offset="10"></img> -->
+                                    <figure class="img-before atropos-0" data-atropos-offset="-5">
+                                        <figcaption data-atropos-offset="15">Feliz Navidad !!!!</figcaption>
+                                    </figure>
+
+                                    <figure class="img-before atropos-1" data-atropos-offset="6"></figure>
+                                    <figure class="img-before atropos-2" data-atropos-offset="10"></figure>
+
+                                    <!-- <p class="titulo" data-atropos-offset="15">Efecto Atropos</p> -->
                                 </div>
                             </div>
                         </div>
@@ -123,6 +89,43 @@
                         </li>
                     </ul> -->
                 </article>
+                <section class="tympanus-js">
+                    <article class="tympanus-js-item">
+                        <figure class="hover-js distorsion-1">
+                            <figcaption>Movimiento</figcaption>
+                        </figure>
+                        <div class="tympanus-js-item-text">
+                            <nav>
+                                <ul>
+                                    <li><a href="#" class="grid__item-link">About</a></li>
+                                    <li><a href="#" class="grid__item-link">Blog</a></li>
+                                    <li><a href="#" class="grid__item-link">Membership</a></li>
+                                </ul>
+                            </nav>
+                            <h2>Qualm Inspiration for Everybody</h2>
+                            <p class="grid__item-text">Muse about, something incredible is waiting to be known, courage of our questions tesseract hearts of the stars great turbulent clouds the only home.</p>
+                            <a href="#" class="grid__item-link">Read more</a>
+                        </div>
+                    </article>
+
+                    <article class="tympanus-js-item">
+                        <figure class="hover-js distorsion-2">
+                            <figcaption>Fluido</figcaption>
+                        </figure>
+                        <div class="tympanus-js-item-text">
+                            <nav>
+                                <ul>
+                                    <li><a href="#" class="grid__item-link">About</a></li>
+                                    <li><a href="#" class="grid__item-link">Blog</a></li>
+                                    <li><a href="#" class="grid__item-link">Membership</a></li>
+                                </ul>
+                            </nav>
+                            <h2>Qualm Inspiration for Everybody</h2>
+                            <p class="grid__item-text">Muse about, something incredible is waiting to be known, courage of our questions tesseract hearts of the stars great turbulent clouds the only home.</p>
+                            <a href="#" class="grid__item-link">Read more</a>
+                        </div>
+                    </article>
+                </section>
 
                 <article class="galeria-flex">
                     <h3>Galería de JS</h3>
@@ -163,6 +166,16 @@
             </section>
         </main>
         <footer id="footer"></footer>
+        <script type="module" src="../../assets/js/includes.html.js"></script>
+        <!-- Atropos -->
+        <script type="module" src="../../assets/js/effects/atropos.js"></script>
+
+        <!-- Hover Effect (Codrips) -->
+        <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/hover-effect@1/dist/hover-effect.umd.js"></script>
+
+        <script type="module" src="../../assets/js/effects/tympanus.js"></script>
     </body>
     <script type="module" src="../../assets/js/includes.html.js"></script>
 </html>

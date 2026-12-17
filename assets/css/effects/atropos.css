@@ -1,0 +1,70 @@
+@charset "UTF-8";
+
+:root {
+    --capa-atropos-0: url("../../img/img-js/efecto3d/paisaje-estilo-gato-suave.png");
+    --capa-atropos-1: url("../../img/img-js/efecto3d/gatonegro.png");
+    --capa-atropos-2: url("../../svg/logo/logocuadrado-estilo-suave.svg");
+}
+
+/* Paralaje 3D con Atropos. Cargar después de images.css y atropos.min.css */
+.my-atropos {
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+
+    /* Todas las capas sobresalen de la caja para no enseñar los bordes */
+    & .img-before {
+        position: absolute;
+        inset: 8% -25% -10%;
+        width: auto;
+        height: auto;
+        max-width: none;
+        margin: 0;
+        aspect-ratio: auto;
+        background-color: transparent;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--imagen);
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: auto 100%; /* llena el alto; se repite a lo ancho */
+            image-rendering: pixelated; /* pixel art nítido */
+        }
+    }
+
+    /* Fondo */
+    & .atropos-0 {
+        --imagen: var(--capa-atropos-0);
+        inset: -10% -25%;
+    }
+
+    /* Gato */
+    & .atropos-1 {
+        --imagen: var(--capa-atropos-1);
+        height: 30%;
+        top: 60%;
+    }
+
+    /* Logo */
+    & .atropos-2 {
+        --imagen: var(--capa-atropos-2);
+        height: 30%;
+        top: 20%;
+    }
+
+    /* Centrado arriba, en el cielo, para que no lo tapen las capas */
+    & figcaption {
+        position: absolute;
+        z-index: 1;
+        left: 0;
+        right: 0;
+        top: 12%;
+        text-align: center;
+        color: rgb(221, 8, 8);
+        font-size: clamp(1.25rem, 4vw, 2.25rem);
+        font-weight: 700;
+        text-shadow: 0 2px 8px rgba(8, 151, 20, 0.8);
+    }
+}
