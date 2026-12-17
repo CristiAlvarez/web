@@ -64,8 +64,8 @@
     --ca-height-header: 40vh;
 
     --ca-logo: url("../svg/logo/logoCwbp.svg");
-    --ca-logo2: url("../svg/logo/logo2.svg");
-    --ca-logo-ratio: 375/294;
+    --ca-logo2: url("../svg/logo/logocuadrado.svg");
+    --ca-logo-ratio: 731/731;
     --ca-logo-height: 4rem;
 
     /* Imágenes carrousel */
