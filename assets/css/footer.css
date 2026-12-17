@@ -3,7 +3,7 @@
     --ratio-w3c-wcag: 88/31;
     --ratio-w3c-html5: 182/64;
     --url-icon-email: url("../svg/iconos/icon-email.svg");
-    --url-icon-headphone: url("../svg/iconos/icon-headphone.svg");
+    --url-icon-whatsapp: url("../svg/iconos/whatsapp.svg");
     --url-icon-location: url("../svg/iconos/icon-location.svg");
     --url-icon-smartphone: url("../svg/iconos/icon-smartphone.svg");
 }
@@ -80,7 +80,7 @@ body > footer {
                 background-image: url("../svg/logo/logo2.svg");
                 background-position: 50% 50%;
                 background-repeat: no-repeat;
-                background-size: cover;
+                background-size: contain;
 
                 @media (hover: hover) {
                     &:hover {
@@ -189,8 +189,8 @@ span[class*=" icon-"] {
 span.icon-email::before {
     background-image: var(--url-icon-email);
 }
-span.icon-headphone::before {
-    background-image: var(--url-icon-headphone);
+span.icon-whatsapp::before {
+    background-image: var(--url-icon-whatsapp);
 }
 span.icon-location::before {
     background-image: var(--url-icon-location);
