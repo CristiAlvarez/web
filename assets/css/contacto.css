@@ -1,0 +1,467 @@
+:root {
+    /* ---------- Variables locales (pueden moverse a vars.css) ---------- */
+    --mapa-noscript-img: url("../img/mapa.webp");
+    --color-error: #b00020;
+    --color-ok: #1e7a3c;
+    --fondo-error: #fde8e7; /* rojo claro */
+    --fondo-ok: #e6f4ea; /* verde claro */
+    --color-foco: #2d5fa8;
+    --fondo-control: hsla(0, 0%, 100%, 0.6);
+    --borde-control: 1px solid grey;
+    --radio: 5px;
+}
+section.textos article {
+    margin: 0 auto;
+}
+
+form.form {
+    display: inline-block;
+
+    /* ========== Estructura: fieldset, legend, listas ========== */
+    & fieldset {
+        margin: 1em;
+        border-radius: var(--radio);
+
+        /* Resalta el grupo completo si contiene un campo con error */
+        &:has([aria-invalid="true"]) {
+            border-color: var(--color-error);
+        }
+
+        & legend {
+            margin: 1em 1em 0;
+            padding: 1em 1.5em;
+            border: var(--borde-control);
+            border-radius: var(--radio);
+            text-align: left;
+            font-weight: 700;
+            background: var(--fondo-control);
+            box-shadow:
+                0 0 30pt rgba(0, 0, 0, 0.25),
+                0 0 5pt rgba(0, 0, 0, 0.22);
+        }
+
+        & > ul > li {
+            & > label,
+            & > strong {
+                display: block;
+                font-weight: bold;
+            }
+
+            & input#acepto + label {
+                display: inline;
+            }
+
+            & > label[for="acepto"] a {
+                display: inline;
+            }
+        }
+    }
+
+    & ul {
+        margin: 0;
+        padding: 2em;
+        list-style: none;
+
+        & li {
+            padding: 0.5em;
+            display: inline-block;
+
+            &.textarea {
+                display: block;
+
+                & textarea {
+                    width: 100%;
+                }
+            }
+
+            &.radio ul {
+                display: inline-block;
+                padding: 0;
+            }
+        }
+
+        &.enviar {
+            text-align: center;
+
+            & li {
+                padding: 1em 2em;
+
+                & input {
+                    padding: 1em 2em;
+                    cursor: pointer;
+                }
+            }
+        }
+    }
+
+    /* ========== Controles ========== */
+
+    /* Reglas comunes a input, textarea y select */
+    & :is(input, textarea, select) {
+        margin-top: 1em;
+
+        &:focus {
+            outline: none;
+            background-color: lightyellow;
+        }
+
+        /* Validación incorrecta: fondo rojo claro (lo marca JS con aria-invalid="true") */
+        &[aria-invalid="true"] {
+            border: 2px solid var(--color-error);
+            background-color: var(--fondo-error);
+        }
+
+        /* Validación correcta: fondo verde claro (lo marca JS con aria-invalid="false") */
+        &[aria-invalid="false"] {
+            border: 2px solid var(--color-ok);
+            background-color: var(--fondo-ok);
+        }
+
+        /* Un campo ya coloreado no muestra el amarillo del foco:
+           se indica el foco con un contorno para no perderlo de vista */
+        &[aria-invalid]:focus {
+            outline: 3px solid var(--color-foco);
+            outline-offset: 2px;
+        }
+    }
+
+    & :is(input, textarea) {
+        padding: 0.2em 0.5em;
+        line-height: 2.5;
+
+        &::placeholder {
+            color: lightgrey;
+        }
+
+        &:focus::placeholder {
+            color: transparent;
+        }
+    }
+
+    & select {
+        padding: 0.5em 1em;
+        min-width: 15em;
+        max-width: 100%;
+        font: inherit;
+        border: var(--borde-control);
+        border-radius: var(--radio);
+        background-color: var(--fondo-control);
+        cursor: pointer;
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        & option {
+            padding: 0.5em;
+
+            /* "-- Seleccione una opción --" (value="") en gris */
+            &[value=""] {
+                color: grey;
+            }
+        }
+    }
+
+    /* ========== Mensajes ========== */
+    & p.info {
+        text-align: left;
+    }
+
+    /* Error de validación junto a cada campo */
+    & .error {
+        display: block;
+        min-height: 1.2em;
+        margin-top: 0.5em;
+        font-size: 0.9rem;
+        color: var(--color-error);
+    }
+
+    /* Mensaje global del formulario */
+    & p#errores {
+        display: none;
+        text-align: center;
+
+        &.success {
+            display: block;
+            color: green;
+        }
+
+        &.danger {
+            display: block;
+            color: tomato;
+        }
+    }
+}
+
+/* ==================================================================
+   Página de contacto: formulario + formas de contactar
+   Solo afecta a <section class="contacto">
+   ================================================================== */
+section.contacto {
+    /* Mismo margen lateral que el resto de articles del sitio (estilos.css) */
+    --lado: calc(var(--padding-body-xs) * 2);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* móvil: una columna */
+    column-gap: 2em;
+    align-items: stretch; /* articles de la misma fila, mismo alto */
+
+    @media (min-width: 600px) {
+        --lado: calc(var(--padding-body-m) + var(--padding-body-xs));
+    }
+
+    &,
+    & * {
+        box-sizing: border-box;
+    }
+
+    & > article {
+        width: auto;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+        padding-left: var(--lado);
+        padding-right: var(--lado);
+    }
+
+    /* PC: formulario y vías de contacto, mitad y mitad.
+       La portada y el mapa ocupan todo el ancho */
+    @media (min-width: 1024px) {
+        --lado: calc(var(--padding-body-l) + var(--padding-body-xs));
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        & > header,
+        & > article.mapa {
+            grid-column: 1 / -1;
+        }
+
+        & > article:nth-of-type(1) {
+            padding-right: 0;
+        }
+
+        & > article:nth-of-type(2) {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-left: 0;
+        }
+    }
+
+    /* ---------- Formulario ---------- */
+    & form.form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5em;
+        width: 100%;
+
+        & fieldset {
+            min-width: 0; /* sin esto el fieldset no encoge en móvil */
+            margin: 0;
+            padding: 0;
+        }
+
+        & ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25em;
+            padding: 1.5em;
+
+            & li {
+                display: block;
+                width: 100%;
+                padding: 0;
+                text-align: left;
+            }
+        }
+
+        & :is(input:not([type="checkbox"]), textarea) {
+            display: block;
+            width: 100%;
+            margin-top: 0.4em;
+            font: inherit;
+            line-height: 2.5;
+        }
+
+        /* Sin validar todavía; los bordes rojo y verde los ponen las reglas generales */
+        & fieldset :is(input:not([type="checkbox"]), textarea):not([aria-invalid]) {
+            border: var(--borde-control);
+            border-radius: var(--radio);
+        }
+
+        & textarea {
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        & ::placeholder {
+            color: #6b7280; /* el lightgrey general apenas se lee */
+        }
+
+        /* Casilla y su texto en la misma línea */
+        & li:has([type="checkbox"]) {
+            display: flex;
+            gap: 0.6em;
+            align-items: center;
+
+            & input {
+                flex: none;
+                width: 1.2em;
+                height: 1.2em;
+                margin: 0;
+            }
+        }
+
+        /* Botones: mitad y mitad */
+        & ul.enviar {
+            flex-direction: row;
+            padding: 0;
+
+            & input {
+                margin: 0;
+                padding: 0.4em 1em;
+                border: 2px solid var(--color-2);
+                border-radius: var(--radio);
+                background: #fff;
+                color: var(--color-2);
+                font-weight: 700;
+
+                &:hover {
+                    border-color: var(--color-a--hover);
+                    color: var(--color-a--hover);
+                }
+            }
+
+            & input[type="submit"] {
+                background: var(--color-2);
+                color: #fff;
+
+                &:hover {
+                    background: var(--color-a--hover);
+                    color: #fff;
+                }
+            }
+
+            & input:focus-visible {
+                outline: 3px solid var(--color-a--hover);
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    /* ---------- Formas de contactar ---------- */
+    & > article:nth-of-type(2) :is(h3, .slogan, li) {
+        text-align: left;
+    }
+
+    & .slogan {
+        font-size: 1.25em;
+        line-height: 1.5;
+    }
+
+    & .vias-contacto {
+        & ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1em;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        & li {
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* El color y el subrayado que crece al pasar el ratón vienen de estilos.css */
+        & a {
+            display: flex;
+            gap: 1em;
+            align-items: center;
+            padding: 1em;
+            border: 1px solid grey;
+            border-radius: 5px;
+            background-color: hsla(0, 0%, 100%, 0.6);
+            text-align: left;
+
+            &:hover {
+                border-color: var(--color-a--hover);
+            }
+
+            &:focus-visible {
+                border-color: var(--color-a--hover);
+                outline: 3px solid var(--color-a--hover);
+                outline-offset: 2px;
+            }
+        }
+
+        /* Iconos de Font Awesome */
+        & i {
+            flex: none;
+            width: 1.25em;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        & span {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        & strong {
+            display: block;
+        }
+    }
+
+    /* ---------- Mapa ---------- */
+    & .mapa {
+        & iframe,
+        & noscript {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 30rem;
+            border: 1px solid grey;
+            border-radius: 5px;
+
+            figure.mapa-estatico {
+                width: 100%;
+                height: 100%;
+
+                overflow: hidden;
+
+                &::before {
+                    background-image: var(--mapa-noscript-img);
+
+                    transition: transform 0.2s ease;
+                }
+
+                &:hover::before {
+                    transform: scale(1.2);
+                }
+
+                &:focus-visible {
+                    outline: 3px solid var(--color-a--hover);
+                    outline-offset: 2px;
+                }
+            }
+        }
+
+        & figcaption {
+            margin-top: 0.5em;
+            font-size: 0.9rem;
+        }
+
+        /* Sin JavaScript el mapa de Google no funciona:
+           se oculta y solo queda la imagen del <noscript> */
+        @media (scripting: none) {
+            & iframe {
+                display: none;
+            }
+        }
+    }
+}
