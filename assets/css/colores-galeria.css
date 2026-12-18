@@ -48,78 +48,78 @@ body .formula {
 }
 
 body,
-body #header,
-body #menu,
-body #menu ul,
-body #menu li,
-body #footer,
+body :is(#header, body > header:not(.portada)),
+body :is(#menu, nav.principal),
+body :is(#menu, nav.principal) ul,
+body :is(#menu, nav.principal) li,
+body :is(#footer, body > footer),
 body main.agua,
 body .galeria-flex {
     transition: background-color 0.6s, color 0.6s, border-color 0.6s;
 }
 
 /* Cabecera (header.html) */
-body #header {
+body :is(#header, body > header:not(.portada)) {
     background: var(--oscuro);
     color: var(--fondo);
 }
 
-body #header a,
-body #header h1 {
+body :is(#header, body > header:not(.portada)) a,
+body :is(#header, body > header:not(.portada)) h1 {
     color: var(--fondo);
 }
 
 /* Menú (nav.html) */
-body #menu,
-body #menu nav.principal {
+body :is(#menu, nav.principal),
+body :is(#menu, nav.principal) nav.principal {
     background: var(--oscuro);
     color: var(--fondo);
 }
 
-body #menu ul,
-body #menu li {
+body :is(#menu, nav.principal) ul,
+body :is(#menu, nav.principal) li {
     background-color: var(--oscuro);
     border-color: var(--principal);
 }
 
-body #menu a,
-body #menu label {
+body :is(#menu, nav.principal) a,
+body :is(#menu, nav.principal) label {
     color: var(--fondo);
 }
 
-body #menu li:hover > a,
-body #menu li > a:focus-visible,
-body #menu label:hover {
+body :is(#menu, nav.principal) li:hover > a,
+body :is(#menu, nav.principal) li > a:focus-visible,
+body :is(#menu, nav.principal) label:hover {
     background-color: var(--principal);
     color: #fff;
 }
 
 /* Pie (footer.html) */
-body #footer {
+body :is(#footer, body > footer) {
     background: var(--oscuro);
     color: var(--fondo);
     border-top: 6px solid var(--acento);
 }
 
-body #footer .contentinfo,
-body #footer .contentinfo article,
-body #footer address {
+body :is(#footer, body > footer) .contentinfo,
+body :is(#footer, body > footer) .contentinfo article,
+body :is(#footer, body > footer) address {
     background: transparent;
 }
 
-body #footer .footer__legal {
+body :is(#footer, body > footer) .footer__legal {
     background: var(--principal);
 }
 
-body #footer h2,
-body #footer h3,
-body #footer a,
-body #footer address span {
+body :is(#footer, body > footer) h2,
+body :is(#footer, body > footer) h3,
+body :is(#footer, body > footer) a,
+body :is(#footer, body > footer) address span {
     color: var(--fondo);
 }
 
-body #footer a.footer:hover,
-body #footer a.footer:focus-visible {
+body :is(#footer, body > footer) a.footer:hover,
+body :is(#footer, body > footer) a.footer:focus-visible {
     color: #fff;
     text-decoration: underline;
 }
