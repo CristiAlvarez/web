@@ -12,8 +12,8 @@ body > footer {
     position: relative;
     z-index: 1;
     min-height: auto;
-    padding-top: 5%;
-    padding-bottom: 5%;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
     background: var(--ca-footer-bg);
 
     /* Textos en color blanco */
@@ -24,7 +24,8 @@ body > footer {
     }
 
     & > h2 {
-        margin-bottom: 5%;
+        margin-top: 0;
+        margin-bottom: 1rem;
         font-size: medium;
     }
 
@@ -34,7 +35,18 @@ body > footer {
     }
 
     & > section.footer__legal {
-        margin-top: 2em;
+        margin-top: 1rem;
+    }
+
+    /* Lista de contacto más compacta */
+    & section.contentinfo address ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    & section.contentinfo address li {
+        line-height: 1.7;
     }
 }
 
@@ -72,10 +84,8 @@ body > footer {
     & section.contentinfo {
         & a.pattern {
             & figure {
-                width: 50vw;
-                margin: 0 auto;
-                margin-top: 5vh;
-                margin-bottom: 5vh;
+                width: clamp(4.5rem, 30vw, 7rem);
+                margin: 0.75rem auto;
                 aspect-ratio: var(--ca-logo-ratio);
                 background-image: url("../svg/logo/logo2.svg");
                 background-position: 50% 50%;
@@ -137,7 +147,7 @@ body > footer {
     }
 
     li.legal {
-        margin: 0.5em;
+        margin: 0.25em 0.5em;
     }
 }
 
@@ -223,8 +233,15 @@ body > footer {
             align-items: center;
 
             & a.pattern figure {
-                width: 15vw;
+                width: clamp(4.5rem, 8vw, 7rem);
                 margin: 0;
+            }
+
+            /* Contacto en dos columnas (2 × 2) */
+            & address ul {
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                gap: 0 2.5rem;
             }
         }
 
