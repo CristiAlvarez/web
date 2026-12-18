@@ -1,3 +1,5 @@
+import "../js/effects/colores-galeria.js";
+
 const root = new URL("../../", import.meta.url);
 
 async function includeHTML(selector, path) {

@@ -1,4 +1,31 @@
 // Lee los colores de las fotos de la galería y los pasa al CSS
+// Carga el CSS de colores en cualquier página que importe este módulo
+const hoja = document.createElement("link");
+hoja.rel = "stylesheet";
+hoja.href = new URL("../../css/colores-galeria.css", import.meta.url).href;
+document.head.append(hoja);
+
+const CLAVE = "colores-galeria";
+
+function aplicarColor(color) {
+    const raiz = document.documentElement.style;
+    raiz.setProperty("--tono", color.tono);
+    raiz.setProperty("--sat", color.sat);
+    raiz.setProperty("--tono-2", color.tono2);
+}
+
+// Recupera el último color elegido en la galería
+function leerColor() {
+    try {
+        return JSON.parse(localStorage.getItem(CLAVE));
+    } catch {
+        return null;
+    }
+}
+
+const guardado = leerColor();
+if (guardado) aplicarColor(guardado);
+
 document.addEventListener("DOMContentLoaded", () => {
     const fotos = document.querySelectorAll(".galeria figure");
 
@@ -58,10 +85,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function pintarPagina(color) {
-        const raiz = document.documentElement.style;
-        raiz.setProperty("--tono", color.tono);
-        raiz.setProperty("--sat", color.sat);
-        raiz.setProperty("--tono-2", color.tono2);
+        aplicarColor(color);
+        try {
+            localStorage.setItem(CLAVE, JSON.stringify(color));
+        } catch {
+            console.warn("No se puede guardar el color");
+        }
     }
 
     fotos.forEach((figura, indice) => {
@@ -77,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 figura.style.setProperty("--tono-foto", color.tono);
                 figura.style.setProperty("--sat-foto", color.sat);
-                if (indice === 0) pintarPagina(color);
+                if (indice === 0 && !guardado) pintarPagina(color);
 
                 // Al pasar el ratón, pulsar o enfocar, toda la página cambia de color
                 figura.tabIndex = 0;

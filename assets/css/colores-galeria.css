@@ -3,9 +3,9 @@
    Aquí solo se decide la luminosidad, para que el texto siempre se lea. */
 
 :root {
-    --tono: 210;   /* valores de reserva si no se pueden leer las imágenes */
+    --tono: 277;   /* valores de reserva si no se pueden leer las imágenes */
     --sat: 45%;
-    --tono-2: 30;
+    --tono-2: 43;
 }
 
 /* La paleta se declara en body para que se recalcule cuando cambia --tono */
@@ -16,8 +16,35 @@ body {
     --oscuro: hsl(var(--tono) var(--sat) 14%);
     --acento: hsl(var(--tono-2) var(--sat) 35%);
 
+    /* Sustituyen a los colores de variables.css en toda la web */
+    --ca-bg-color: var(--fondo);
+    --color-body: var(--fondo);
+    --color-a: var(--principal);
+    --color-b: var(--principal);
+    --color-c: var(--acento);
+    --color-texto: var(--oscuro);
+    --ca-color-h2: hsl(var(--tono) var(--sat) 95% / 0.85);
+    --color-h2: var(--principal);
+    --ca-footer-bg: var(--oscuro);
+    --ca-a-color-footer: var(--fondo);
+    --menu-bg: var(--oscuro);
+    --menu-li: var(--oscuro);
+    --menu-text: var(--fondo);
+    --bg-submenu: var(--oscuro);
+    --color-foco: var(--acento);
+
     background-color: var(--fondo);
     color: var(--oscuro);
+}
+
+body code {
+    background-color: var(--superficie);
+    color: var(--oscuro);
+}
+
+body .formula {
+    color: var(--principal);
+    text-shadow: none;
 }
 
 body,
@@ -33,7 +60,7 @@ body .galeria-flex {
 
 /* Cabecera (header.html) */
 body #header {
-    background: var(--principal);
+    background: var(--oscuro);
     color: var(--fondo);
 }
 
@@ -115,7 +142,6 @@ body main a:focus-visible {
 body .galeria-flex {
     background-color: var(--superficie);
     border-top: 6px solid var(--acento);
-    padding: 1.5rem;
 }
 
 /* Cada foto lleva el color de su propia imagen */
