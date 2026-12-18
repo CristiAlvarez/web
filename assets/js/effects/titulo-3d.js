@@ -1,6 +1,9 @@
 // Título 3D (pen de GreenSock con SplitText): solo para el h1 de la portada
 gsap.registerPlugin(SplitText);
 
+// Velocidad del efecto: 1 = la del pen original, 0.5 = el doble de lento
+const VELOCIDAD = 0.5;
+
 const lineas = gsap.utils.toArray(".titulo-3d .line");
 
 if (lineas.length) {
@@ -23,6 +26,7 @@ if (lineas.length) {
         gsap.set(lineas, { perspective: 700, transformStyle: "preserve-3d" });
 
         tl = gsap.timeline({ repeat: -1 });
+        tl.timeScale(VELOCIDAD);
         splits.forEach((split, i) => {
             tl.fromTo(
                 split.chars,

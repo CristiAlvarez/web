@@ -40,3 +40,8 @@
 .titulo-3d .char {
     backface-visibility: hidden;
 }
+
+/* Título centrado verticalmente en la cabecera de la portada (antes iba abajo) */
+main > section > header.portada {
+    align-items: center;
+}

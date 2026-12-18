@@ -1,4 +1,5 @@
 import "../js/effects/colores-galeria.js";
+import "../js/effects/menu-panel.js";
 
 const root = new URL("../../", import.meta.url);
 
