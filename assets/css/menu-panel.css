@@ -1,5 +1,6 @@
-/* Panel desplegable del menú "Temas" (solo escritorio, desde 1024px).
-   Lo carga assets/js/effects/menu-panel.js; en pantallas pequeñas no se aplica nada. */
+/* Efecto "altura 0 a auto" del menú. Lo carga assets/js/effects/menu-panel.js.
+   · Barra horizontal (≥40rem, como menu.css): panel desplegable de "Temas".
+   · Móvil (<40rem): despliegue animado de la hamburguesa y de los submenús. */
 
 /* Se oculta el desplegable antiguo de "Temas": lo sustituye el panel */
 html.menu-panel nav.principal > ul > li.has-sub > :is(ul, .sub-btn, .sub-toggle) {
@@ -42,7 +43,19 @@ body .menu-panel__contenido {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
     gap: 1.5rem 2.5rem;
-    padding: 2rem 10vw 2.2rem;
+    padding: 2rem 4vw 2.2rem; /* mismos márgenes laterales que estilos.css */
+}
+
+@media (min-width: 700px) {
+    body .menu-panel__contenido {
+        padding-inline: 7.5vw;
+    }
+}
+
+@media (min-width: 1024px) {
+    body .menu-panel__contenido {
+        padding-inline: 10vw;
+    }
 }
 
 /* GSAP las hace aparecer una a una */
@@ -77,4 +90,20 @@ body .menu-panel a:hover,
 body .menu-panel a:focus-visible {
     color: #fff;
     text-decoration: underline;
+}
+
+/* ===== Móvil (<40rem) =====
+   menu.css muestra/oculta las listas con display:none/flex. Aquí se dejan siempre
+   "presentes" y es GSAP quien anima la altura (0 a auto) y la visibilidad. */
+html.menu-movil nav.principal > ul,
+html.menu-movil nav.principal li.has-sub > ul {
+    display: flex !important;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+/* Cuando termina de abrirse, la lista principal vuelve a poder hacer scroll (75vh de menu.css) */
+html.menu-movil nav.principal > ul.menu-listo {
+    overflow-y: auto;
 }

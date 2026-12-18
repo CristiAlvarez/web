@@ -1,8 +1,10 @@
 // Panel desplegable para "Temas" (pen "Height 0 to auto" de GreenSock).
 // Se construye leyendo el menú que ya existe, así que nav.html no hay que tocarlo.
-// Solo actúa en escritorio (≥1024px); en móvil sigue el menú de siempre.
+//  · Barra horizontal (≥40rem, como menu.css): panel que crece de altura 0 a "auto".
+//  · Móvil (<40rem): el menú hamburguesa y sus submenús se despliegan con el mismo efecto.
 
-const ESCRITORIO = window.matchMedia("(min-width: 1024px)");
+const ESCRITORIO = window.matchMedia("(min-width: 40rem)");
+const MOVIL = window.matchMedia("(max-width: 39.99rem)");
 const REDUCIR = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DISPARADOR = "nav.principal > ul > li.has-sub > a";
 
@@ -24,7 +26,8 @@ function cargarGsap() {
     });
 }
 
-let activo = false;
+let activo = false; // modo panel (barra horizontal)
+let movil = false; // modo móvil (hamburguesa)
 let abierto = false;
 let panel;
 let tl;
@@ -130,22 +133,98 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-function activar() {
-    cargarGsap()
-        .then(() => {
-            if (!ESCRITORIO.matches) return;
-            activo = true;
-            document.documentElement.classList.add("menu-panel");
-            marcar(false);
-        })
-        .catch(() => console.warn("No se pudo cargar GSAP: se mantiene el menú normal"));
+/* ---------- Móvil: despliegue animado de la lista y de los submenús ---------- */
+
+const COLAPSABLES = "nav.principal > ul, nav.principal li.has-sub > ul";
+
+// La lista que abre cada checkbox (#icon-menu o .sub-toggle)
+const listaDe = (check) => check.parentElement.querySelector(":scope > ul");
+
+function mostrar(ul, instantaneo = false) {
+    const items = gsap.utils.toArray(ul.querySelectorAll(":scope > li"));
+    gsap.killTweensOf(ul);
+    gsap.killTweensOf(items);
+    gsap.set(ul, { visibility: "visible" });
+
+    if (instantaneo || REDUCIR.matches) {
+        gsap.set(ul, { height: "auto" });
+        gsap.set(items, { opacity: 1, y: 0 });
+        ul.classList.add("menu-listo");
+        return;
+    }
+    gsap.to(ul, { height: "auto", duration: 0.7, ease: "power4.out", onComplete: () => ul.classList.add("menu-listo") });
+    gsap.fromTo(items, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.inOut", stagger: 0.05, delay: 0.15 });
 }
 
-function desactivar() {
+function ocultar(ul, instantaneo = false) {
+    ul.classList.remove("menu-listo");
+    gsap.killTweensOf(ul);
+    const fin = () => gsap.set(ul, { visibility: "hidden" });
+
+    if (instantaneo || REDUCIR.matches) {
+        gsap.set(ul, { height: 0 });
+        fin();
+        return;
+    }
+    gsap.to(ul, { height: 0, duration: 0.4, ease: "power4.inOut", onComplete: fin });
+}
+
+// Delegación: los checkbox de tu menu.css siguen mandando; aquí solo se anima
+document.addEventListener("change", (e) => {
+    if (!movil) return;
+    const check = e.target.closest?.("#icon-menu, .sub-toggle");
+    const ul = check && listaDe(check);
+    if (ul) check.checked ? mostrar(ul) : ocultar(ul);
+});
+
+function activarMovil() {
+    movil = true;
+    document.documentElement.classList.add("menu-movil");
+    // Si el navegador restauró algún checkbox marcado, se muestra su lista
+    document.querySelectorAll("#icon-menu:checked, .sub-toggle:checked").forEach((c) => {
+        const ul = listaDe(c);
+        if (ul) mostrar(ul, true);
+    });
+}
+
+function desactivarMovil() {
+    movil = false;
+    document.documentElement.classList.remove("menu-movil");
+    // Se limpia lo que GSAP puso en línea para que menu.css vuelva a mandar en escritorio
+    const listas = gsap.utils.toArray(COLAPSABLES);
+    gsap.killTweensOf(listas);
+    listas.forEach((ul) => {
+        ul.classList.remove("menu-listo");
+        gsap.set(ul, { clearProps: "height,visibility,overflow" });
+        gsap.set(ul.querySelectorAll(":scope > li"), { clearProps: "opacity,transform" });
+    });
+}
+
+/* ---------- Activación según el ancho ---------- */
+
+function activarPanel() {
+    activo = true;
+    document.documentElement.classList.add("menu-panel");
+    marcar(false);
+}
+
+function desactivarPanel() {
     cerrar(true);
     activo = false;
     document.documentElement.classList.remove("menu-panel");
 }
 
-ESCRITORIO.addEventListener("change", (e) => (e.matches ? activar() : desactivar()));
-if (ESCRITORIO.matches) activar();
+function actualizar() {
+    if (ESCRITORIO.matches && !activo) activarPanel();
+    if (!ESCRITORIO.matches && activo) desactivarPanel();
+    if (MOVIL.matches && !movil) activarMovil();
+    if (!MOVIL.matches && movil) desactivarMovil();
+}
+
+cargarGsap()
+    .then(() => {
+        actualizar();
+        ESCRITORIO.addEventListener("change", actualizar);
+        MOVIL.addEventListener("change", actualizar);
+    })
+    .catch(() => console.warn("No se pudo cargar GSAP: se mantiene el menú normal"));

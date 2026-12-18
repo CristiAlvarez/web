@@ -1,3 +1,5 @@
+import "../effects/menu-panel.js";
+
 // Lee los colores de las fotos de la galería y los pasa al CSS
 // Carga el CSS de colores en cualquier página que importe este módulo
 const hoja = document.createElement("link");
@@ -110,9 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Al pasar el ratón, pulsar o enfocar, toda la página cambia de color
                 figura.tabIndex = 0;
-                ["mouseenter", "focus", "click"].forEach((evento) =>
-                    figura.addEventListener(evento, () => pintarPagina(color))
-                );
+                ["mouseenter", "focus", "click"].forEach((evento) => figura.addEventListener(evento, () => pintarPagina(color)));
             } catch (error) {
                 console.warn("No se pueden leer los píxeles (abre la página con un servidor local):", error);
             }

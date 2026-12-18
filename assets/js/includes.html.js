@@ -1,9 +1,15 @@
 import "../js/effects/colores-galeria.js";
 import "../js/effects/menu-panel.js";
+import "../js/effects/reloj.js";
 
 const root = new URL("../../", import.meta.url);
 
 async function includeHTML(selector, path) {
+    const destino = document.querySelector(selector);
+
+    // Si la página no tiene ese contenedor (p. ej. el menú de index.html, que lleva su nav escrito a mano), se deja como está
+    if (!destino) return;
+
     const response = await fetch(new URL(path, root));
 
     if (!response.ok) {
@@ -11,7 +17,7 @@ async function includeHTML(selector, path) {
     }
 
     const html = await response.text();
-    document.querySelector(selector).innerHTML = html.replaceAll("{{root}}", root.href);
+    destino.innerHTML = html.replaceAll("{{root}}", root.href);
 }
 
 await Promise.all([includeHTML("#header", "layouts/header.html"), includeHTML("#menu", "layouts/nav.html"), includeHTML("#footer", "layouts/footer.html")]);
