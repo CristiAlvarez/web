@@ -36,14 +36,19 @@
         <link rel="stylesheet" href="assets/css/tipografia.css" />
         <!-- Ruta a las hojas de estilos -->
         <link rel="stylesheet" href="assets/css/estilos.css" />
+        <link rel="stylesheet" href="assets/css/effects/index.css" />
         <!-- Ruta a la hoja de Java Script -->
         <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/DrawSVGPlugin.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js"></script>
+
         <script src="assets/js/ejercicios.js" defer></script>
         <script src="assets/js/menuCalculadora.js" defer></script>
         <script src="assets/js/menuCalculadoraInfinita.js" defer></script>
         <script src="assets/js/arrays.js" defer></script>
         <script type="module" src="assets/js/includes.html.js"></script>
-        .
+        <script type="module" src="assets/js/effects/index.js"></script>
 
         <!-- ---Favicon--- -->
         <link rel="icon" type="image/svg+xml" href="assets/svg/logo/logocuadrado.svg" />
@@ -146,8 +151,30 @@
         <main class="agua">
             <section>
                 <header class="portada img-before">
-                    <h2 class="hvr-wobble-to-bottom-right">Bienvenidos a mi web !!!!</h2>
+                    <div class="titulo-3d">
+                        <!-- El h1 es el título real; las otras líneas son copias decorativas del efecto -->
+                        <h1 class="line">Bienvenidos a mi web !!!!</h1>
+                        <div class="line" aria-hidden="true">Bienvenidos a mi web !!!!</div>
+                        <div class="line" aria-hidden="true">Bienvenidos a mi web !!!!</div>
+                        <div class="line" aria-hidden="true">Bienvenidos a mi web !!!!</div>
+                    </div>
                 </header>
+
+                <div class="container">
+                    <!-- Los trazos del logo los crea assets/js/effects/index.js -->
+                    <svg id="svg-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 731" fill="none" opacity="0" role="img" aria-label="Logo de la web: un árbol de líneas entrelazadas">
+                        <defs>
+                            <!-- Degradado vertical con la paleta adaptativa -->
+                            <linearGradient id="grad-1" x1="0" y1="0" x2="0" y2="731" gradientUnits="userSpaceOnUse">
+                                <stop offset="0.1" style="stop-color: hsl(var(--tono-2, 43) var(--sat, 45%) 42%)"></stop>
+                                <stop offset="0.9" style="stop-color: hsl(var(--tono, 277) var(--sat, 45%) 32%)"></stop>
+                            </linearGradient>
+                        </defs>
+                        <g id="trazos" stroke="url(#grad-1)" stroke-linecap="round" stroke-linejoin="round"></g>
+                    </svg>
+                    <noscript><img src="assets/svg/logo/logocuadrado.svg" alt="Logo de la web" width="300" /></noscript>
+                </div>
+
                 <article>
                     <h3>Dónde estamos y qué hacemos aquí</h3>
                     <p>Bienvenidos a mi personalweb de pruebas. Por aquí veremos diferentes cosas como creación de formularios simples, uso de pattern en formularios, carrouseles de imágenes o transiciones y transformers.</p>
