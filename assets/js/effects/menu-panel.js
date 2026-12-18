@@ -3,6 +3,8 @@
 //  · Barra horizontal (≥40rem, como menu.css): panel que crece de altura 0 a "auto".
 //  · Móvil (<40rem): el menú hamburguesa y sus submenús se despliegan con el mismo efecto.
 
+import { cargarGsap } from "./cargar-gsap.js"; // GSAP: algunas páginas no lo cargan, así que se pide si falta
+
 const ESCRITORIO = window.matchMedia("(min-width: 40rem)");
 const MOVIL = window.matchMedia("(max-width: 39.99rem)");
 const REDUCIR = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -13,18 +15,6 @@ const hoja = document.createElement("link");
 hoja.rel = "stylesheet";
 hoja.href = new URL("../../css/menu-panel.css", import.meta.url).href;
 document.head.append(hoja);
-
-// GSAP: algunas páginas no lo cargan, así que se pide si falta
-function cargarGsap() {
-    if (window.gsap) return Promise.resolve();
-    return new Promise((ok, fallo) => {
-        const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js";
-        s.onload = ok;
-        s.onerror = fallo;
-        document.head.append(s);
-    });
-}
 
 let activo = false; // modo panel (barra horizontal)
 let movil = false; // modo móvil (hamburguesa)
