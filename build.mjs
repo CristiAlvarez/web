@@ -7,6 +7,7 @@
  *  2. En cada .html rellena los elementos vacíos #header, #menu y #footer con sus parciales
  *  3. Sustituye {{root}} por la ruta relativa a la raíz según la profundidad de la página
  *  4. Elimina el <script> de includes.html.js, que ya no hace falta
+ *  5. Inyecta <link> y <script> comunes (p. ej. Vivus) en las páginas que los necesitan
  *
  * Uso:  node build.mjs
  */
@@ -27,6 +28,26 @@ const PARCIALES = {
 
 // Script de includes que se elimina de las páginas compiladas
 const SCRIPT_INCLUDES = /<script\b[^>]*includes\.html\.js[^>]*>\s*<\/script>[ \t]*\r?\n?/gi;
+
+// Etiquetas que se inyectan automáticamente en cada página compilada.
+//  si:    solo se inyectan si la página compilada contiene este texto
+//  en:    "head" (antes de </head>) o "body" (antes de </body>)
+//  clave: si la página ya contiene este texto, no se duplica la etiqueta
+//  html:  admite {{root}}
+const INYECCIONES = [
+    {
+        si: 'id="wu-logo-footer"',
+        etiquetas: [
+            { en: "head", clave: "effects/vivus.css", html: '<link rel="stylesheet" href="{{root}}assets/css/effects/vivus.css" />' },
+            {
+                en: "head",
+                clave: "vivus.min.js",
+                html: '<!-- vivus: https://github.com/maxwellito/vivus -->\n<script src="https://cdnjs.cloudflare.com/ajax/libs/vivus/0.4.6/vivus.min.js" defer></script>',
+            },
+            { en: "body", clave: "effects/vivus.js", html: '<script type="module" src="{{root}}assets/js/effects/vivus.js"></script>' },
+        ],
+    },
+];
 
 // Rutas que no se publican
 const EXCLUIR = [DESTINO, "node_modules", ".git", ".github", "build.mjs", "package.json", "package-lock.json", ...Object.values(PARCIALES)];
@@ -64,7 +85,29 @@ function compilar(html, rel) {
         html = html.replace(vacio, (_, apertura, _tag, cierre) => `${apertura}\n${contenido}\n${cierre}`);
     }
 
+    html = inyectar(html);
+
     return html.replace(/\{\{\s*root\s*\}\}/g, root).replace(SCRIPT_INCLUDES, "");
+}
+
+/** Añade las etiquetas de INYECCIONES antes de </head> y </body> (sin duplicarlas) */
+function inyectar(html) {
+    for (const grupo of INYECCIONES) {
+        if (!html.includes(grupo.si)) continue;
+
+        for (const lugar of ["head", "body"]) {
+            const nuevas = grupo.etiquetas.filter((e) => e.en === lugar && !html.includes(e.clave)).map((e) => e.html);
+            if (!nuevas.length) continue;
+
+            const cierre = `</${lugar}>`;
+            const pos = html.toLowerCase().lastIndexOf(cierre);
+            if (pos === -1) continue;
+
+            const bloque = nuevas.map((linea) => `        ${linea.replaceAll("\n", "\n        ")}`).join("\n");
+            html = `${html.slice(0, pos).replace(/[ \t]*$/, "")}${bloque}\n    ${html.slice(pos)}`;
+        }
+    }
+    return html;
 }
 
 rmSync(DESTINO, { recursive: true, force: true });

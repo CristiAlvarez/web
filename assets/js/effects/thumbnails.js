@@ -190,7 +190,7 @@ function iniciar(articulo) {
         if (!raf) raf = requestAnimationFrame(bucle);
     }
 
-    function marcar(n) {
+    function marcar(n, inicial = false) {
         items.forEach((li, i) => {
             li.classList.toggle("activa", i === n);
             figuras[i].setAttribute("aria-pressed", String(i === n));
@@ -198,7 +198,13 @@ function iniciar(articulo) {
         pieTexto.textContent = textos[n];
         pieNum.textContent = `${n + 1} / ${items.length}`;
         canvas.setAttribute("aria-label", textos[n]);
-        items[n].scrollIntoView({ block: "nearest", inline: "nearest", behavior: reducir ? "auto" : "smooth" });
+        // Solo se desplaza la propia tira (en horizontal) para centrar la miniatura; nunca la página
+        const tira = items[n].parentElement;
+        if (tira.scrollWidth > tira.clientWidth) {
+            const rt = tira.getBoundingClientRect();
+            const ri = items[n].getBoundingClientRect();
+            tira.scrollBy({ left: ri.left - rt.left - (rt.width - ri.width) / 2, behavior: reducir || inicial ? "auto" : "smooth" });
+        }
     }
 
     // ---- tamaño ----
@@ -230,7 +236,7 @@ function iniciar(articulo) {
         else if ((e.key === "Enter" || e.key === " ") && e.target.matches("figure")) { e.preventDefault(); ir(figuras.indexOf(e.target)); }
     });
 
-    marcar(0);
+    marcar(0, true);
     listas[0].then(ajustar);
 }
 

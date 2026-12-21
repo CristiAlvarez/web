@@ -79,6 +79,44 @@ ul.galeria {
     }
 }
 
+/* Cabeceras con imagen propia: <header class="portada img-before portada-camara"> */
+header.portada {
+    &.portada-camara::before {
+        background-image: var(--ca-portada-camara);
+        background-position: center 72%;
+    }
+
+    &.portada-contacto::before {
+        background-image: var(--ca-portada-contacto);
+        background-position: center 40%;
+    }
+
+    &.portada-enviado::before {
+        background-image: var(--ca-portada-enviado);
+        background-position: center 50%;
+    }
+
+    &.portada-formulario::before {
+        background-image: var(--ca-portada-formulario);
+        background-position: center 40%;
+    }
+
+    &.portada-libreria::before {
+        background-image: var(--ca-portada-libreria);
+        background-position: center 30%;
+    }
+
+    &.portada-mates::before {
+        background-image: var(--ca-portada-mates);
+        background-position: center 50%;
+    }
+
+    /* Con fotografía: sin el desenfoque pensado para el logo (se mantiene la sombra rosa de estilos.css) */
+    &:is(.portada-camara, .portada-contacto, .portada-enviado, .portada-formulario, .portada-libreria, .portada-mates)::before {
+        filter: drop-shadow(8px 8px 10px rgb(255, 0, 191));
+    }
+}
+
 .imagen-js-1 {
     &::before {
         background-image: var(--ca-img-galeria-js1);

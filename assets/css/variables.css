@@ -48,6 +48,14 @@
     /* Imágenes del sitio */
     --ca-portada: url("../svg/logo/logo2.svg");
 
+    /* Imágenes de cabecera (header.portada). Se activan con la clase portada-xxx */
+    --ca-portada-camara: url("../img/portadas/camara-fotos-morado.webp");
+    --ca-portada-contacto: url("../img/portadas/contactame.webp");
+    --ca-portada-enviado: url("../img/portadas/enviado.webp");
+    --ca-portada-formulario: url("../img/portadas/formulario-morado.webp");
+    --ca-portada-libreria: url("../img/portadas/libreria-morado.webp");
+    --ca-portada-mates: url("../img/portadas/mates.webp");
+
     --ca-img-galeria-1: url("https://cdn.pixabay.com/photo/2017/11/11/21/55/freedom-2940655_1280.jpg");
     --ca-img-galeria-2: url("https://cdn.pixabay.com/photo/2016/11/13/12/52/kuala-lumpur-1820944_1280.jpg");
     --ca-img-galeria-3: url("https://cdn.pixabay.com/photo/2018/05/09/22/51/blue-sky-3386409_1280.jpg");
