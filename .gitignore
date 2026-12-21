@@ -1,0 +1,4 @@
+# Ignorar configuración de usuario de VS Code
+dist/
+node_modules/
+.vscode/
