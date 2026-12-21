@@ -37,8 +37,12 @@ const ESTILOS = `
 
 /* La lista de fotos pasa a ser una tira de miniaturas */
 ul.galeria.galeria--miniaturas {
-    flex: 1; min-width: 0; flex-wrap: nowrap; justify-content: center; gap: 0.6rem; margin: 0; padding: 0.3rem; overflow-x: auto; list-style: none;
+    flex: 1; min-width: 0; flex-wrap: nowrap; justify-content: safe center; gap: 0.6rem; list-style: none;
+    /* Sin barras de scroll: la tira se sigue pudiendo deslizar en horizontal (táctil, rueda, teclado), pero nunca en vertical.
+       El relleno vertical da sitio a la miniatura activa cuando se inclina o crece, y el margen negativo evita que la barra crezca. */
+    margin: -0.6rem 0; padding: 0.9rem 0.6rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
 }
+ul.galeria.galeria--miniaturas::-webkit-scrollbar { display: none; }
 ul.galeria.galeria--miniaturas li { flex: 0 0 clamp(4.5rem, 17%, 10.5rem); min-width: 0; height: auto; aspect-ratio: 16 / 10; }
 ul.galeria.galeria--miniaturas li figure.img-before {
     cursor: pointer; border-radius: 0.3rem; opacity: 0.55; outline: 3px solid transparent; outline-offset: 2px;
