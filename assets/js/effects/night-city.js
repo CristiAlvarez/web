@@ -36,7 +36,7 @@ const MAX_DPR = 2;
 // ---------------------------------------------------------------------------------------------------------------
 //  Ciclo de día y noche
 //  Las capas de Sprite Pilot son de noche. Para que amanezca se recolorean en el navegador (sin más imágenes):
-//   · Cielo: cada color de su paleta se cambia por el del amanecer / día, y las estrellas se apagan (la luna se queda pálida).
+//   · Cielo: cada color de su paleta se cambia por el del amanecer / día, y las estrellas y la luna se apagan.
 //   · Edificios: se aclaran con bruma (más cuanto más lejos) y se tiñen de naranja al amanecer y al atardecer.
 //   · Ventanas y farolas: cada una se apaga y se enciende a su hora, no todas a la vez.
 //   · Sale un sol de pixel art por detrás de los edificios, cruza el cielo y se pone.
@@ -207,16 +207,19 @@ function analizarCielo(d) {
         // porque si no se vería como un anillo de otro color al cambiar la paleta
         const cx = (mejor.x0 + mejor.x1) / 2, cy = (mejor.y0 + mejor.y1) / 2;
         const R = Math.max(mejor.x1 - mejor.x0, mejor.y1 - mejor.y0) / 2 + 14;
+        const permitidos = new Int32Array(ALTO); // colores de paleta que tiene cada fila fuera del círculo de la luna
+        for (let y = 0; y < ALTO; y++)
+            for (let x = 0; x < ANCHO; x++) {
+                const v = idx[y * ANCHO + x];
+                if (v >= 0 && (x - cx) ** 2 + (y - cy) ** 2 > R * R) permitidos[y] |= 1 << v;
+            }
         for (let y = Math.max(0, Math.floor(cy - R)); y <= Math.min(ALTO - 1, Math.ceil(cy + R)); y++)
             for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(ANCHO - 1, Math.ceil(cx + R)); x++) {
                 if ((x - cx) ** 2 + (y - cy) ** 2 > R * R) continue;
                 const px = y * ANCHO + x;
                 if (idx[px] >= 0) {
-                    if (Math.abs(idx[px] - filaIdx[y]) >= 2) {
-                        const i = px * 4, k = paleta[filaIdx[y]];
-                        ex[px * 3] = d[i] - (k >> 16);
-                        ex[px * 3 + 1] = d[i + 1] - ((k >> 8) & 255);
-                        ex[px * 3 + 2] = d[i + 2] - (k & 255);
+                    // un color de paleta que no se usa en esa fila fuera de la luna es parte del halo
+                    if (!((permitidos[y] >> idx[px]) & 1)) {
                         clase[px] = 4;
                         idx[px] = -1; // se rehace abajo con el fondo de su fila
                     }
@@ -232,13 +235,16 @@ function analizarCielo(d) {
             const px = y * ANCHO + x;
             if (clase[px] !== 3 && clase[px] !== 4) continue;
             let j = -1;
-            for (let r = 1; r < ANCHO && j < 0; r++) {
-                for (const q of [x - r, x + r]) {
-                    if (q < 0 || q >= ANCHO) continue;
-                    const v = y * ANCHO + q;
-                    if (clase[v] === 0 && idx[v] >= 0) {
-                        j = idx[v];
-                        break;
+            // El punteado del degradado es un tablero de ajedrez: se busca primero un vecino con la misma paridad de columna
+            for (let paso = 2; paso >= 1 && j < 0; paso--) {
+                for (let r = paso; r < ANCHO && j < 0; r += paso) {
+                    for (const q of [x - r, x + r]) {
+                        if (q < 0 || q >= ANCHO) continue;
+                        const v = y * ANCHO + q;
+                        if (clase[v] === 0 && idx[v] >= 0) {
+                            j = idx[v];
+                            break;
+                        }
                     }
                 }
             }
@@ -264,7 +270,7 @@ function pintarCielo(S, luz, cal, sol) {
         const peso = cal * (0.25 + 0.75 * u);
         return noche.map((v, c) => mezcla(mezcla(v, dia[c], luz), calido[c], peso));
     });
-    const vis = [1, 1 - suave(0.05, 0.45, luz), 1 - 0.8 * suave(0.05, 0.5, luz), mezcla(1, 0.55, luz), 1 - suave(0, 0.3, luz)];
+    const vis = [1, 1 - suave(0.05, 0.45, luz), 1 - suave(0.05, 0.5, luz), mezcla(1, 0.55, luz), 1 - suave(0, 0.3, luz)];
     for (let px = 0, i = 0; px < ANCHO * ALTO; px++, i += 4) {
         const t = S.clase[px];
         if (t === 0) {
