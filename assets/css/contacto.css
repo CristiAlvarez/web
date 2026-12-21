@@ -58,3 +58,215 @@
         }
     }
 }
+
+/* =====================================================================
+   Maquetación en dos columnas: formulario a la izquierda y
+   "Otras formas de contactar" a la derecha (una sola columna en móvil)
+   ===================================================================== */
+section.contacto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* La portada y el mapa ocupan siempre todo el ancho */
+section.contacto > header.portada,
+section.contacto > article.mapa {
+    grid-column: 1 / -1;
+}
+
+@media (min-width: 1024px) {
+    section.contacto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* portada | formulario + bloques "otras formas" apilados | fila de relleno (1fr) | mapa.
+           La fila de relleno absorbe la altura que sobre, así los bloques de la derecha quedan pegados entre sí. */
+        grid-template-rows: auto auto auto 1fr auto;
+    }
+
+    section.contacto > header.portada {
+        grid-row: 1;
+    }
+
+    section.contacto > article.mapa {
+        grid-row: 5;
+    }
+
+    /* El formulario ocupa todo el alto de la columna izquierda; los demás bloques se apilan en la derecha */
+    section.contacto > article.formulario {
+        grid-column: 1;
+        grid-row: 2 / 5;
+        /* Cada artículo trae su relleno lateral de estilos.css (10vw): junto al otro, el hueco central se reduce */
+        padding-right: 2.5vw;
+    }
+
+    section.contacto > article.otras-formas {
+        grid-column: 2;
+        padding-left: 2.5vw;
+    }
+
+    /* Un bloque debajo de otro: se quita el relleno de arriba del segundo para que no se separen tanto */
+    section.contacto > article.otras-formas + article.otras-formas {
+        padding-top: 0;
+    }
+}
+
+/* ---------- Formulario: campos a todo el ancho de la columna ---------- */
+section.contacto form.form {
+    display: block;
+}
+
+section.contacto form.form fieldset {
+    margin: 1.25em 0 0;
+}
+
+section.contacto form.form fieldset > ul {
+    padding: 1rem 1.5rem 1.25rem;
+}
+
+section.contacto form.form fieldset > ul > li {
+    display: block;
+    padding: 0.4em 0;
+}
+
+section.contacto form.form :is(input:not([type="checkbox"], [type="submit"], [type="reset"]), textarea) {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.4em;
+    padding: 0.55em 0.8em;
+    font: inherit;
+    line-height: 1.6;
+    border: var(--borde-control);
+    border-radius: var(--radio);
+}
+
+section.contacto form.form textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+/* Al sobrescribir el borde hay que volver a declarar el de campo no válido (formularios.css) */
+section.contacto form.form :is(input, textarea)[aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+}
+
+/* ---------- Botones Enviar / Borrar: uno junto al otro, a todo el ancho ---------- */
+section.contacto form.form ul.enviar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+}
+
+section.contacto form.form ul.enviar li {
+    display: block;
+    padding: 0;
+}
+
+section.contacto form.form ul.enviar li input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.9em 1em;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    border: 1px solid var(--principal, #4a2670);
+    border-radius: var(--radio);
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+section.contacto form.form ul.enviar li input[type="submit"] {
+    background-color: var(--principal, #4a2670);
+    color: var(--fondo, #fff);
+}
+
+section.contacto form.form ul.enviar li input[type="reset"] {
+    background-color: transparent;
+    color: var(--principal, #4a2670);
+}
+
+section.contacto form.form ul.enviar li input[type="submit"]:is(:hover, :focus-visible) {
+    background-color: var(--oscuro, #1d0f2b);
+}
+
+section.contacto form.form ul.enviar li input[type="reset"]:is(:hover, :focus-visible) {
+    background-color: var(--superficie, #e6dcef);
+}
+
+/* formularios.css quita el contorno al enfocar (outline: none): aquí se devuelve para quien navega con teclado */
+section.contacto form.form ul.enviar li input:focus-visible {
+    outline: 3px solid var(--acento, #b08a2e);
+    outline-offset: 2px;
+}
+
+/* ---------- Otras formas de contactar: tarjetas ---------- */
+section.contacto .tarjetas-contacto {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+}
+
+section.contacto .tarjetas-contacto a {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid hsl(var(--tono, 277) var(--sat, 45%) 28% / 0.5);
+    border-radius: var(--radio);
+    color: var(--oscuro, #1d0f2b);
+    transition:
+        border-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+section.contacto .tarjetas-contacto a:is(:hover, :focus-visible) {
+    color: var(--oscuro, #1d0f2b);
+    border-color: var(--acento, #b08a2e);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px hsl(var(--tono, 277) var(--sat, 45%) 14% / 0.14);
+}
+
+section.contacto .tarjetas-contacto a:focus-visible {
+    outline: 3px solid var(--acento, #b08a2e);
+    outline-offset: 2px;
+}
+
+section.contacto .tarjetas-contacto i {
+    flex: 0 0 2rem;
+    font-size: 1.4rem;
+    text-align: center;
+    color: var(--principal, #4a2670);
+    transition: color 0.2s;
+}
+
+section.contacto .tarjetas-contacto a:is(:hover, :focus-visible) i {
+    color: var(--acento, #b08a2e);
+}
+
+section.contacto .tarjetas-contacto .dato {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+section.contacto .tarjetas-contacto .dato span {
+    color: var(--principal, #4a2670);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section.contacto .tarjetas-contacto a,
+    section.contacto .tarjetas-contacto i,
+    section.contacto form.form ul.enviar li input {
+        transition: none;
+    }
+
+    section.contacto .tarjetas-contacto a:is(:hover, :focus-visible) {
+        transform: none;
+    }
+}
