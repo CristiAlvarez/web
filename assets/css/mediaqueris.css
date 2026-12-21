@@ -164,3 +164,39 @@ article.carrousel-container {
         }
     }
 }
+
+/* Cabeceras con imagen (header.portada): una imagen por tramo, igual que en el carrousel.
+   Hasta 479px se usa la miniatura (se define en variables.css).
+   A partir de 1920px se sigue usando la large: no hay versión "full". */
+@media (min-width: 480px) {
+    :root {
+        --ca-portada-camara: var(--ca-portada-camara--medium);
+        --ca-portada-contacto: var(--ca-portada-contacto--medium);
+        --ca-portada-enviado: var(--ca-portada-enviado--medium);
+        --ca-portada-formulario: var(--ca-portada-formulario--medium);
+        --ca-portada-libreria: var(--ca-portada-libreria--medium);
+        --ca-portada-mates: var(--ca-portada-mates--medium);
+    }
+}
+
+@media (min-width: 768px) {
+    :root {
+        --ca-portada-camara: var(--ca-portada-camara--medium-large);
+        --ca-portada-contacto: var(--ca-portada-contacto--medium-large);
+        --ca-portada-enviado: var(--ca-portada-enviado--medium-large);
+        --ca-portada-formulario: var(--ca-portada-formulario--medium-large);
+        --ca-portada-libreria: var(--ca-portada-libreria--medium-large);
+        --ca-portada-mates: var(--ca-portada-mates--medium-large);
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --ca-portada-camara: var(--ca-portada-camara--large);
+        --ca-portada-contacto: var(--ca-portada-contacto--large);
+        --ca-portada-enviado: var(--ca-portada-enviado--large);
+        --ca-portada-formulario: var(--ca-portada-formulario--large);
+        --ca-portada-libreria: var(--ca-portada-libreria--large);
+        --ca-portada-mates: var(--ca-portada-mates--large);
+    }
+}

@@ -48,13 +48,44 @@
     /* Imágenes del sitio */
     --ca-portada: url("../svg/logo/logo2.svg");
 
-    /* Imágenes de cabecera (header.portada). Se activan con la clase portada-xxx */
-    --ca-portada-camara: url("../img/portadas/camara-fotos-morado.webp");
-    --ca-portada-contacto: url("../img/portadas/contactame.webp");
-    --ca-portada-enviado: url("../img/portadas/enviado.webp");
-    --ca-portada-formulario: url("../img/portadas/formulario-morado.webp");
-    --ca-portada-libreria: url("../img/portadas/libreria-morado.webp");
-    --ca-portada-mates: url("../img/portadas/mates.webp");
+    /* Imágenes de cabecera (header.portada), una por tramo como en el carrousel.
+       Cada cabecera usa --ca-portada-xxx; mediaqueris.css lo cambia según el ancho.
+       Por defecto (móvil) se usa la miniatura. */
+    --ca-portada-camara: var(--ca-portada-camara--thumb);
+    --ca-portada-camara--thumb: url("../img/portadas/camara-fotos-morado-thumb.webp");
+    --ca-portada-camara--medium: url("../img/portadas/camara-fotos-morado-medium.webp");
+    --ca-portada-camara--medium-large: url("../img/portadas/camara-fotos-morado-medium-large.webp");
+    --ca-portada-camara--large: url("../img/portadas/camara-fotos-morado-large.webp");
+
+    --ca-portada-contacto: var(--ca-portada-contacto--thumb);
+    --ca-portada-contacto--thumb: url("../img/portadas/contactame-thumb.webp");
+    --ca-portada-contacto--medium: url("../img/portadas/contactame-medium.webp");
+    --ca-portada-contacto--medium-large: url("../img/portadas/contactame-medium-large.webp");
+    --ca-portada-contacto--large: url("../img/portadas/contactame-large.webp");
+
+    --ca-portada-enviado: var(--ca-portada-enviado--thumb);
+    --ca-portada-enviado--thumb: url("../img/portadas/enviado-thumb.webp");
+    --ca-portada-enviado--medium: url("../img/portadas/enviado-medium.webp");
+    --ca-portada-enviado--medium-large: url("../img/portadas/enviado-medium-large.webp");
+    --ca-portada-enviado--large: url("../img/portadas/enviado-large.webp");
+
+    --ca-portada-formulario: var(--ca-portada-formulario--thumb);
+    --ca-portada-formulario--thumb: url("../img/portadas/formulario-morado-thumb.webp");
+    --ca-portada-formulario--medium: url("../img/portadas/formulario-morado-medium.webp");
+    --ca-portada-formulario--medium-large: url("../img/portadas/formulario-morado-medium-large.webp");
+    --ca-portada-formulario--large: url("../img/portadas/formulario-morado-large.webp");
+
+    --ca-portada-libreria: var(--ca-portada-libreria--thumb);
+    --ca-portada-libreria--thumb: url("../img/portadas/libreria-morado-thumb.webp");
+    --ca-portada-libreria--medium: url("../img/portadas/libreria-morado-medium.webp");
+    --ca-portada-libreria--medium-large: url("../img/portadas/libreria-morado-medium-large.webp");
+    --ca-portada-libreria--large: url("../img/portadas/libreria-morado-large.webp");
+
+    --ca-portada-mates: var(--ca-portada-mates--thumb);
+    --ca-portada-mates--thumb: url("../img/portadas/mates-thumb.webp");
+    --ca-portada-mates--medium: url("../img/portadas/mates-medium.webp");
+    --ca-portada-mates--medium-large: url("../img/portadas/mates-medium-large.webp");
+    --ca-portada-mates--large: url("../img/portadas/mates-large.webp");
 
     --ca-img-galeria-1: url("https://cdn.pixabay.com/photo/2017/11/11/21/55/freedom-2940655_1280.jpg");
     --ca-img-galeria-2: url("https://cdn.pixabay.com/photo/2016/11/13/12/52/kuala-lumpur-1820944_1280.jpg");

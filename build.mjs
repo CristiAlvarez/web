@@ -36,7 +36,7 @@ const SCRIPT_INCLUDES = /<script\b[^>]*includes\.html\.js[^>]*>\s*<\/script>[ \t
 //  html:  admite {{root}}
 const INYECCIONES = [
     {
-        si: 'id="wu-logo-footer"',
+        si: 'id="logo-footer"',
         etiquetas: [
             { en: "head", clave: "effects/vivus.css", html: '<link rel="stylesheet" href="{{root}}assets/css/effects/vivus.css" />' },
             {
