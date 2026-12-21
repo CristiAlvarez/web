@@ -5,10 +5,10 @@
     --capa-atropos-1: url("../../img/img-js/efecto3d/gatonegro-suavizado.png");
     --capa-atropos-2: url("../../svg/logo/logo-blanco.svg");
 
-    --capa-atropos-3: url("../../img/img-js/atropos/atropos-mountains-0.png");
-    --capa-atropos-4: url("../../img/img-js/atropos/atropos-mountains-1.png");
-    --capa-atropos-5: url("../../img/img-js/atropos/atropos-mountains-2.png");
-    --capa-atropos-6: url("../../img/img-js/atropos/atropos-mountains-3.png");
+    --capa-atropos-3: url("../../img/img-js/atropos/atropos-mountains-0.webp");
+    --capa-atropos-4: url("../../img/img-js/atropos/atropos-mountains-1.webp");
+    --capa-atropos-5: url("../../img/img-js/atropos/atropos-mountains-2.we");
+    --capa-atropos-6: url("../../img/img-js/atropos/atropos-mountains-3.webp");
 }
 
 /* Paralaje 3D con Atropos. Cargar después de images.css y atropos.min.css */
