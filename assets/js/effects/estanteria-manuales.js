@@ -1,7 +1,7 @@
 // Estantería de manuales: la lista de enlaces de "Referencias teóricas" se convierte en una estantería.
 //  · Cada enlace es un libro: lomo con el título escrito en vertical y una etiqueta PDF / WEB.
 //  · Al cargar, los libros caen uno a uno desde arriba y rebotan al llegar a la balda (GSAP, ease bounce.out);
-//    la balda se estremece con cada golpe. Después entran por los lados dos sujetalibros que aprietan los libros.
+//    la balda se estremece con cada golpe. Después entran por los lados dos sujetalibros (con el árbol del logo en blanco) que aprietan los libros.
 //  · Al pasar el ratón (o enfocar con el teclado) el libro sale de la balda y se inclina; los vecinos le hacen sitio.
 //    Bajo la balda se lee el título completo.
 //  · Los colores son los de la paleta de la web (--principal, --oscuro, --acento, --fondo...), así que cambian con la galería.
@@ -67,12 +67,16 @@ const ESTILOS = `
 }
 .sujetalibros--der .sujetalibros__pie { margin-inline: 0 -0.5rem; }
 .sujetalibros--der .sujetalibros__placa { --brillo: 270deg; border-radius: 0.25rem 1.8rem 0.15rem 0.15rem; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), -4px 0 10px rgb(0 0 0 / 0.25); }
-/* El árbol ocupa solo una parte del SVG: el tamaño y la posición de la máscara lo acercan hasta llenar el hueco */
-.sujetalibros__marca {
-    width: 2.2rem; height: 2.42rem; opacity: 0.8;
-    background: color-mix(in oklab, var(--oscuro, #2a1c35) 75%, var(--metal));
+/* Árbol del logo en blanco, con una sombra fina debajo para que se lea sobre cualquier color.
+   Ocupa solo una parte del SVG: el tamaño y la posición de la máscara lo acercan hasta llenar el hueco */
+.sujetalibros__marca { position: relative; width: 2.2rem; height: 2.42rem; }
+.sujetalibros__marca::before,
+.sujetalibros__marca::after {
+    content: ""; position: absolute; inset: 0;
     mask: url("${ARBOL}") 43.95% 3.4% / 221.7% auto no-repeat;
 }
+.sujetalibros__marca::before { translate: 1px 1px; background: rgb(0 0 0 / 0.5); }
+.sujetalibros__marca::after { background: #fff; }
 .sujetalibros__pie {
     flex: none; height: 0.85rem; margin-inline: -0.5rem 0; border-radius: 0.3rem;
     background: linear-gradient(rgb(255 255 255 / 0.3), transparent 45%), color-mix(in oklab, var(--metal) 65%, var(--oscuro, #2a1c35));
