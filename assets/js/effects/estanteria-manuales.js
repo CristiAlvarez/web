@@ -1,7 +1,7 @@
 // Estantería de manuales: la lista de enlaces de "Referencias teóricas" se convierte en una estantería.
 //  · Cada enlace es un libro: lomo con el título escrito en vertical y una etiqueta PDF / WEB.
 //  · Al cargar, los libros caen uno a uno desde arriba y rebotan al llegar a la balda (GSAP, ease bounce.out);
-//    la balda se estremece con cada golpe.
+//    la balda se estremece con cada golpe. Después entran por los lados dos sujetalibros que aprietan los libros.
 //  · Al pasar el ratón (o enfocar con el teclado) el libro sale de la balda y se inclina; los vecinos le hacen sitio.
 //    Bajo la balda se lee el título completo.
 //  · Los colores son los de la paleta de la web (--principal, --oscuro, --acento, --fondo...), así que cambian con la galería.
@@ -26,12 +26,16 @@ const PAUSA = 0.16; // s entre la caída de un libro y la del siguiente
 const CAIDA = 0.95; // s que dura cada caída
 const PRIMER_GOLPE = 0.364; // fracción de la caída en que bounce.out toca el suelo por primera vez
 
+// Árbol del logo (el mismo de la máscara del pie): se graba en los sujetalibros. La ruta se calcula desde este archivo
+const ARBOL = new URL("../../svg/logo/logo2-arbol.svg", import.meta.url).href;
+
 const ESTILOS = `
 .estanteria { --e-sat: var(--sat, 45%); width: fit-content; max-width: 100%; margin: 1.75rem auto 0.5rem; padding-inline: 1rem; box-sizing: border-box; }
 
 /* Hueco de la estantería: el fondo es más oscuro arriba y a los lados, como una balda metida en el mueble */
 .estanteria__nicho {
-    position: relative; overflow: hidden; padding: 2.4rem 2rem 0; border-radius: 0.7rem 0.7rem 0 0;
+    position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; gap: 0.3rem;
+    padding: 2.4rem 1.6rem 0; border-radius: 0.7rem 0.7rem 0 0;
     background: var(--superficie, #e6dede);
     box-shadow: inset 0 1.1rem 1.6rem -1rem rgb(0 0 0 / 0.4), inset 1rem 0 1.4rem -1rem rgb(0 0 0 / 0.28), inset -1rem 0 1.4rem -1rem rgb(0 0 0 / 0.28);
 }
@@ -45,7 +49,35 @@ const ESTILOS = `
 }
 
 /* Mientras llega GSAP los libros esperan ocultos; si no llega, se muestran sin más */
-.estanteria--espera .libro { visibility: hidden; }
+.estanteria--espera :is(.libro, .sujetalibros) { visibility: hidden; }
+
+/* ---------- Sujetalibros: una placa de metal con el árbol del logo grabado, sobre una base ---------- */
+.sujetalibros { --metal: var(--acento, #a07a30); position: relative; flex: none; display: flex; flex-direction: column; width: 3.6rem; height: 10.5rem; pointer-events: none; }
+.sujetalibros__placa {
+    --brillo: 90deg;
+    flex: 1; display: flex; justify-content: center; padding-top: 1.5rem; border-radius: 1.8rem 0.25rem 0.15rem 0.15rem; /* hombro redondeado por fuera, esquina recta junto a los libros */
+    background:
+        linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)) 0 66% / 100% 2px no-repeat,
+        linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)) 0 calc(66% + 2px) / 100% 1px no-repeat,
+        linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)) 0 74% / 100% 2px no-repeat,
+        linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)) 0 calc(74% + 2px) / 100% 1px no-repeat,
+        linear-gradient(var(--brillo), rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.06) 32%, transparent 55%, rgb(0 0 0 / 0.3)),
+        var(--metal);
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), 4px 0 10px rgb(0 0 0 / 0.25);
+}
+.sujetalibros--der .sujetalibros__pie { margin-inline: 0 -0.5rem; }
+.sujetalibros--der .sujetalibros__placa { --brillo: 270deg; border-radius: 0.25rem 1.8rem 0.15rem 0.15rem; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.35), -4px 0 10px rgb(0 0 0 / 0.25); }
+/* El árbol ocupa solo una parte del SVG: el tamaño y la posición de la máscara lo acercan hasta llenar el hueco */
+.sujetalibros__marca {
+    width: 2.2rem; height: 2.42rem; opacity: 0.8;
+    background: color-mix(in oklab, var(--oscuro, #2a1c35) 75%, var(--metal));
+    mask: url("${ARBOL}") 43.95% 3.4% / 221.7% auto no-repeat;
+}
+.sujetalibros__pie {
+    flex: none; height: 0.85rem; margin-inline: -0.5rem 0; border-radius: 0.3rem;
+    background: linear-gradient(rgb(255 255 255 / 0.3), transparent 45%), color-mix(in oklab, var(--metal) 65%, var(--oscuro, #2a1c35));
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.3);
+}
 
 /* ---------- Libro ---------- */
 .estanteria .libro {
@@ -115,7 +147,8 @@ const ESTILOS = `
 /* ---------- Pantallas estrechas: pila de libros tumbados ---------- */
 @media (max-width: 43.99rem) {
     .estanteria { width: 100%; padding-inline: 0; }
-    .estanteria__nicho { padding: 1.6rem 0.9rem 0; }
+    .estanteria__nicho { display: block; padding: 1.6rem 0.9rem 0; }
+    .sujetalibros { display: none; }
     .estanteria__libros { flex-direction: column; align-items: stretch; gap: 0.15rem; }
     .estanteria__balda { margin-inline: 0; }
     .estanteria__etiqueta { display: none; }
@@ -212,6 +245,14 @@ function enlazarEtiqueta(lista, etiqueta) {
     });
 }
 
+function crearSujetalibros(lado) {
+    const s = document.createElement("div");
+    s.className = "sujetalibros sujetalibros--" + lado;
+    s.setAttribute("aria-hidden", "true"); // es decoración
+    s.innerHTML = '<span class="sujetalibros__placa"><span class="sujetalibros__marca"></span></span><span class="sujetalibros__pie"></span>';
+    return s;
+}
+
 function crearEstanteria(lista) {
     const libros = [...lista.querySelectorAll(":scope > li")].map(prepararLibro).filter(Boolean);
     if (!libros.length) return;
@@ -227,7 +268,8 @@ function crearEstanteria(lista) {
 
     lista.before(envoltorio);
     lista.classList.add("estanteria__libros");
-    nicho.append(lista);
+    const sujetalibros = [crearSujetalibros("izq"), crearSujetalibros("der")];
+    nicho.append(sujetalibros[0], lista, sujetalibros[1]);
     envoltorio.append(nicho, balda, etiqueta);
     enlazarEtiqueta(lista, etiqueta);
 
@@ -239,14 +281,14 @@ function crearEstanteria(lista) {
         (entradas) => {
             if (!entradas.some((e) => e.isIntersecting)) return;
             observador.disconnect();
-            caer(envoltorio, nicho, balda, libros);
+            caer(envoltorio, nicho, balda, libros, sujetalibros);
         },
         { threshold: 0.3 }
     );
     observador.observe(nicho);
 }
 
-async function caer(envoltorio, nicho, balda, libros) {
+async function caer(envoltorio, nicho, balda, libros, sujetalibros) {
     try {
         await cargarGsap();
     } catch {
@@ -279,6 +321,17 @@ async function caer(envoltorio, nicho, balda, libros) {
     orden.forEach((_, i) => {
         gsap.to(balda, { y: 3, duration: 0.07, yoyo: true, repeat: 1, delay: i * PAUSA + CAIDA * PRIMER_GOLPE, overwrite: false });
     });
+
+    // Cuando los libros ya están casi quietos entran los sujetalibros por los lados y los aprietan
+    if (!ESTANTERIA.matches) return; // en la pila de móvil no hay sujetalibros
+    const [izq, der] = sujetalibros;
+    const llegada = (libros.length - 1) * PAUSA + CAIDA * 0.6;
+    const lista = libros[0].parentElement;
+    gsap.set(izq, { x: -110, autoAlpha: 0 });
+    gsap.set(der, { x: 110, autoAlpha: 0 });
+    gsap.to([izq, der], { x: 0, autoAlpha: 1, duration: 0.6, ease: "back.out(1.5)", delay: llegada });
+    gsap.to(lista, { scaleX: 0.985, duration: 0.08, yoyo: true, repeat: 1, delay: llegada + 0.42, onComplete: () => gsap.set(lista, { clearProps: "transform" }) });
+    gsap.to(balda, { y: 3, duration: 0.07, yoyo: true, repeat: 1, delay: llegada + 0.42, overwrite: false });
 }
 
 document.querySelectorAll(LISTAS).forEach((lista) => {
