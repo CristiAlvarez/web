@@ -21,7 +21,7 @@ const DESTINO = "dist"; // carpeta de salida
 // (los mismos que carga assets/js/includes.html.js)
 const PARCIALES = {
     header: "layouts/header.html",
-    menu: "layouts/menu.html",
+    menu: "layouts/nav.html",
     footer: "layouts/footer.html",
 };
 
