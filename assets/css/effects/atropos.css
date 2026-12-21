@@ -1,19 +1,23 @@
 @charset "UTF-8";
 
 :root {
+    /* Ancho máximo común de los tres efectos de la galería (los dos Atropos y Night City). Cámbialo aquí y cambian los tres */
+    --ancho-efecto: 44rem;
+
     --capa-atropos-0: url("../../img/img-js/efecto3d/paisaje-aurora-suave.webp");
     --capa-atropos-1: url("../../img/img-js/efecto3d/gatonegro-suavizado.png");
     --capa-atropos-2: url("../../svg/logo/logo-blanco.svg");
 
     --capa-atropos-3: url("../../img/img-js/atropos/atropos-mountains-0.webp");
     --capa-atropos-4: url("../../img/img-js/atropos/atropos-mountains-1.webp");
-    --capa-atropos-5: url("../../img/img-js/atropos/atropos-mountains-2.we");
+    --capa-atropos-5: url("../../img/img-js/atropos/atropos-mountains-2.webp");
     --capa-atropos-6: url("../../img/img-js/atropos/atropos-mountains-3.webp");
 }
 
 /* Paralaje 3D con Atropos. Cargar después de images.css y atropos.min.css */
 .my-atropos.gato {
     aspect-ratio: 16 / 9;
+    max-width: var(--ancho-efecto);
     margin-inline: auto;
 
     /* Todas las capas sobresalen de la caja para no enseñar los bordes */
@@ -76,6 +80,7 @@
 
 .my-atropos.paisaje {
     aspect-ratio: 16 / 9;
+    max-width: var(--ancho-efecto);
     margin-inline: auto;
     & .img-before {
         position: absolute;

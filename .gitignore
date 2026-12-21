@@ -7,7 +7,9 @@ dist/
 # NodeJs Modules
 node_modules/
 package.json
+package-lock.json
 
 #Imágenes no usadas en el sitio web
 assets/img/night_city/
 assets/img/originals/
+
