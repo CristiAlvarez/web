@@ -187,9 +187,62 @@ body .galeria figure:focus-visible {
     outline-offset: 4px;
 }
 
+/* ------------------------------------------------------------------
+   Logo adaptativo (logo2, en el pie)
+   El logo son dos capas: el árbol (una máscara) y las letras C, F y A (una imagen).
+   El árbol se tiñe con un color que contrasta con el fondo en el que está:
+   claro sobre fondo oscuro y oscuro sobre fondo claro, con un toque del tono de la paleta,
+   así que cambia igual que el resto de la web.
+------------------------------------------------------------------ */
+
+body :is(#footer, body > footer) .contentinfo a.pattern figure {
+    /* Fondo que tiene el logo (y un color de reserva por si el navegador no sabe calcular colores) */
+    --logo-fondo: var(--oscuro);
+    --logo-arbol: var(--fondo);
+    --logo-letras: brightness(1.5) saturate(1.2);
+
+    position: relative;
+    background-image: none; /* las letras pasan a ::after */
+}
+
+/* Si la luminosidad (l) del fondo es baja → árbol claro; si es alta → árbol oscuro.
+   Después se mezcla con un 20 % del color principal para que lleve el tono de la paleta */
+@supports (color: oklch(from red l c h)) {
+    body :is(#footer, body > footer) .contentinfo a.pattern figure {
+        --logo-contraste: oklch(from var(--logo-fondo) clamp(0.2, (0.62 - l) * 10, 0.97) 0 0);
+        --logo-arbol: color-mix(in oklch, var(--logo-contraste), var(--principal) 20%);
+    }
+}
+
+body :is(#footer, body > footer) .contentinfo a.pattern figure::before,
+body :is(#footer, body > footer) .contentinfo a.pattern figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Árbol: el color de fondo solo se ve donde la máscara tiene trazo */
+body :is(#footer, body > footer) .contentinfo a.pattern figure::before {
+    background-color: var(--logo-arbol);
+    mask: url("../svg/logo/logo2-arbol.svg") center / contain no-repeat;
+    opacity: 0.9;
+    transition: background-color 0.6s;
+}
+
+/* Letras C, F y A */
+body :is(#footer, body > footer) .contentinfo a.pattern figure::after {
+    background: url("../svg/logo/logo2-letras.svg") center / contain no-repeat;
+    filter: var(--logo-letras);
+}
+
 @media (prefers-reduced-motion: reduce) {
     body,
     body * {
         transition: none !important;
+    }
+
+    body :is(#footer, body > footer) .contentinfo a.pattern figure::before {
+        transition: none;
     }
 }
