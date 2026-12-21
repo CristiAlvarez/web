@@ -87,7 +87,7 @@ body > footer {
                 width: clamp(4.5rem, 30vw, 7rem);
                 margin: 0.75rem auto;
                 aspect-ratio: var(--ca-logo-ratio);
-                background-image: url("../svg/logo/logo2.svg");
+                background-image: url("../svg/logo/logo2-blanco.svg");
                 background-position: 50% 50%;
                 background-repeat: no-repeat;
                 background-size: contain;
