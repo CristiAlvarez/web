@@ -6,7 +6,8 @@
  *  1. Copia el sitio a /dist
  *  2. En cada .html rellena los elementos vacíos #header, #menu y #footer con sus parciales
  *  3. Sustituye {{root}} por la ruta relativa a la raíz según la profundidad de la página
- *  4. Elimina el <script> de includes.html.js, que ya no hace falta
+ *  4. Cambia el <script> de includes.html.js por el de los efectos comunes (comunes.js): los parciales ya van
+ *     incrustados, pero la paleta de colores, el panel del menú y el reloj se siguen cargando desde ahí
  *  5. Inyecta <link> y <script> comunes (p. ej. Vivus) en las páginas que los necesitan
  *
  * Uso:  node build.mjs
@@ -26,8 +27,9 @@ const PARCIALES = {
     footer: "layouts/footer.html",
 };
 
-// Script de includes que se elimina de las páginas compiladas
+// Script de includes que se sustituye en las páginas compiladas por el de efectos comunes
 const SCRIPT_INCLUDES = /<script\b[^>]*includes\.html\.js[^>]*>\s*<\/script>[ \t]*\r?\n?/gi;
+const SCRIPT_COMUNES = "assets/js/effects/comunes.js";
 
 // Etiquetas que se inyectan automáticamente en cada página compilada.
 //  si:    solo se inyectan si la página compilada contiene este texto
@@ -87,7 +89,8 @@ function compilar(html, rel) {
 
     html = inyectar(html);
 
-    return html.replace(/\{\{\s*root\s*\}\}/g, root).replace(SCRIPT_INCLUDES, "");
+    const comunes = `<script type="module" src="${root}${SCRIPT_COMUNES}"></script>\n`;
+    return html.replace(/\{\{\s*root\s*\}\}/g, root).replace(SCRIPT_INCLUDES, () => comunes);
 }
 
 /** Añade las etiquetas de INYECCIONES antes de </head> y </body> (sin duplicarlas) */

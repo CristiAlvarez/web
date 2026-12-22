@@ -1,6 +1,4 @@
-import "../js/effects/colores-galeria.js";
-import "../js/effects/menu-panel.js";
-import "../js/effects/reloj.js";
+import "./effects/comunes.js"; // paleta de colores, panel del menú y reloj
 
 const root = new URL("../../", import.meta.url);
 
