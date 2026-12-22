@@ -3,3 +3,4 @@
 import "./colores-galeria.js";
 import "./menu-panel.js";
 import "./reloj.js";
+import "./latido.js";

@@ -91,23 +91,7 @@ body > footer {
                 background-position: 50% 50%;
                 background-repeat: no-repeat;
                 background-size: contain;
-
-                @media (hover: hover) {
-                    &:hover {
-                        & figure {
-                            filter: brightness(0.8) sepia(0.8) saturate(80);
-                        }
-                    }
-                }
-            }
-
-            @media (hover: hover) {
-                &:hover {
-                    & figure {
-                        /* filter: brightness(0.8) sepia(0.8) saturate(80); */
-                        filter: brightness(100%) sepia(66%) saturate(33);
-                    }
-                }
+                /* El hover (blanco) y el latido del logo están en colores-galeria.css */
             }
         }
     }

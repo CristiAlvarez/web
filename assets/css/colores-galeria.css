@@ -3,7 +3,7 @@
    Aquí solo se decide la luminosidad, para que el texto siempre se lea. */
 
 :root {
-    --tono: 277;   /* valores de reserva si no se pueden leer las imágenes */
+    --tono: 277; /* valores de reserva si no se pueden leer las imágenes */
     --sat: 45%;
     --tono-2: 43;
 }
@@ -53,7 +53,10 @@ body :is(#header, body > header:not(.portada)),
 body :is(#footer, body > footer),
 body main.agua,
 body .galeria-flex {
-    transition: background-color 0.6s, color 0.6s, border-color 0.6s;
+    transition:
+        background-color 0.6s,
+        color 0.6s,
+        border-color 0.6s;
 }
 
 /* Cabecera (header.html): clara en móvil y tableta, igual que la barra del menú */
@@ -199,7 +202,7 @@ body :is(#footer, body > footer) .contentinfo a.pattern figure {
     /* Fondo que tiene el logo (y un color de reserva por si el navegador no sabe calcular colores) */
     --logo-fondo: var(--oscuro);
     --logo-arbol: var(--fondo);
-    --logo-letras: brightness(1.5) saturate(1.2);
+    --logo-letras: brightness(1.5) saturate(1.2) invert(0);
 
     position: relative;
     background-image: none; /* las letras pasan a ::after */
@@ -227,13 +230,52 @@ body :is(#footer, body > footer) .contentinfo a.pattern figure::before {
     background-color: var(--logo-arbol);
     mask: url("../svg/logo/logo2-arbol.svg") center / contain no-repeat;
     opacity: 0.9;
-    transition: background-color 0.6s;
+    transition: background-color 1.1s ease;
 }
 
 /* Letras C, F y A */
 body :is(#footer, body > footer) .contentinfo a.pattern figure::after {
     background: url("../svg/logo/logo2-letras.svg") center / contain no-repeat;
     filter: var(--logo-letras);
+    transition: filter 3s ease;
+}
+
+/* Latido: dos golpes seguidos ("lub-dub") y un descanso, como un corazón */
+@keyframes latido {
+    0%,
+    70%,
+    100% {
+        transform: scale(1);
+    }
+    14% {
+        transform: scale(1.14);
+    }
+    28% {
+        transform: scale(1.02);
+    }
+    42% {
+        transform: scale(1.09);
+    }
+}
+
+/* Solo late mientras se pasa el ratón por encima (o tiene el foco). La clase la pone latido.js,
+   que al salir deja terminar el golpe en curso para que el logo no dé un salto */
+body :is(#footer, body > footer) .contentinfo a.pattern figure {
+    transform-origin: 50% 50%;
+}
+
+body :is(#footer, body > footer) .contentinfo a.pattern.latiendo figure {
+    animation: latido 5s ease-in-out infinite;
+}
+
+/* Hover: el logo pasa a un blanco suave (el pie es oscuro). La transición dura 1,1 s (ver arriba).
+   Más blanco: invert(1). Para que pase a negro: --logo-hover: #000 y invert(0) */
+@media (hover: hover) {
+    body :is(#footer, body > footer) .contentinfo a.pattern:hover figure {
+        --logo-hover: #fff;
+        --logo-arbol: var(--logo-hover);
+        --logo-letras: brightness(0) saturate(1) invert(0.8);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -244,5 +286,9 @@ body :is(#footer, body > footer) .contentinfo a.pattern figure::after {
 
     body :is(#footer, body > footer) .contentinfo a.pattern figure::before {
         transition: none;
+    }
+
+    body :is(#footer, body > footer) .contentinfo a.pattern figure {
+        animation: none !important;
     }
 }

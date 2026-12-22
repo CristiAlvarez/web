@@ -15,7 +15,7 @@
 
 /* Dibujando: trazo blanco visible, relleno oculto */
 #logo-footer svg path {
-    stroke: #fff;
+    stroke: #000;
     stroke-width: 2;
     stroke-linejoin: round;
     stroke-opacity: 1;
