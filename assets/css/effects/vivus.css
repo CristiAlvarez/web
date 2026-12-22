@@ -1,7 +1,16 @@
+/* El tamaño lo da footer.css (clamp en a.pattern figure): aquí no se fija ninguno.
+   El SVG que dibuja Vivus se coloca encima del logo adaptativo y ocupa todo el hueco. */
 #logo-footer {
-    width: 731px;
-    height: 731px;
     cursor: pointer;
+}
+
+#logo-footer svg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 /* Dibujando: trazo blanco visible, relleno oculto */
